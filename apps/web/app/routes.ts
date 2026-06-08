@@ -1,11 +1,19 @@
 import { type RouteConfig, index, route, layout } from "@react-router/dev/routes";
 
 export default [
+  // SEO resource routes — outside the public layout so they return raw responses
+  route("sitemap.xml", "routes/_public/sitemap.ts"),
+  route("robots.txt", "routes/_public/robots.ts"),
+
   // Public storefront
   layout("routes/_public/layout.tsx", [
     index("routes/_public/home/index.tsx"),
     route("products", "routes/_public/products/index.tsx"),
     route("products/:slug", "routes/_public/products/detail.tsx"),
+    route("laptops", "routes/_public/categories/laptops.tsx"),
+    route("printers", "routes/_public/categories/printers.tsx"),
+    route("cartridges", "routes/_public/categories/cartridges.tsx"),
+    route("accessories", "routes/_public/categories/accessories.tsx"),
     route("cart", "routes/_public/cart/index.tsx"),
     route("checkout", "routes/_public/checkout/index.tsx"),
     route("checkout/otp", "routes/_public/checkout/otp.tsx"),

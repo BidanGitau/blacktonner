@@ -14,6 +14,13 @@ const ZONE_OPTIONS = Object.keys(DELIVERY_FEES);
 
 type ProductSpec = { label: string; value: string };
 
+function descriptionPoints(description: string) {
+  return description
+    .split(/\r?\n|(?<=\.)\s+/)
+    .map((line) => line.replace(/^[•·-]\s*/, "").trim())
+    .filter(Boolean);
+}
+
 export function ProductPurchasePanel({
   product,
   qty,
@@ -107,7 +114,13 @@ export function ProductPurchasePanel({
               </button>
               {open ? (
                 <div className="pb-6 text-sm leading-relaxed text-black/70">
-                  {section.key === "description" ? <p>{product.description}</p> : null}
+                  {section.key === "description" ? (
+                    <ul className="space-y-2 text-xs">
+                      {descriptionPoints(product.description).map((point) => (
+                        <li key={point}>· {point}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {section.key === "specs" ? (
                     <div className="divide-y divide-stone-200">
                       {specs.map((spec) => (

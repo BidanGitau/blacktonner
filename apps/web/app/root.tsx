@@ -29,13 +29,23 @@ export const links: Route.LinksFunction = () => [
   },
 ];
 
+export const meta: Route.MetaFunction = () => [
+  { title: "Blacktoner — Laptops, Printers & Cartridges in Kenya" },
+  {
+    name: "description",
+    content:
+      "Blacktoner Technologies — your one-stop tech shop in Kenya for laptops, printers, toner cartridges and accessories. Genuine stock, same-day Nairobi delivery.",
+  },
+];
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Blacktoner — Laptops, Printers & Cartridges</title>
+        <meta name="theme-color" content="#000000" />
+        <meta name="robots" content="index, follow" />
         <Meta />
         <Links />
       </head>

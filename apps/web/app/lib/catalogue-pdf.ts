@@ -23,6 +23,15 @@ function formatKES(value: number) {
   return `KES ${value.toLocaleString()}`;
 }
 
+function formatDescriptionList(description: string) {
+  return description
+    .split(/\r?\n|(?<=\.)\s+/)
+    .map((line) => line.replace(/^[•·-]\s*/, "").trim())
+    .filter(Boolean)
+    .map((line) => `· ${line}`)
+    .join("\n");
+}
+
 export async function exportCataloguePdf({
   items,
   preparedFor,
@@ -108,6 +117,7 @@ export async function exportCataloguePdf({
 
   const body: any[] = [];
   items.forEach((item, index) => {
+    const description = item.product.description?.trim();
     body.push([
       String(index + 1).padStart(2, "0"),
       `${item.product.name}\n${item.product.brand}`,
@@ -116,6 +126,27 @@ export async function exportCataloguePdf({
       formatKES(item.product.price),
       formatKES(item.product.price * item.quantity),
     ]);
+
+    if (description) {
+      body.push([
+        {
+          content: "",
+          styles: { cellPadding: 0, lineWidth: 0 },
+        },
+        {
+          content: formatDescriptionList(description),
+          colSpan: 5,
+          styles: {
+            fontSize: 7.5,
+            textColor: [95, 95, 95],
+            fillColor: [252, 252, 251],
+            cellPadding: { top: 4, right: 8, bottom: 7, left: 8 },
+            lineWidth: { bottom: 0.5 },
+            lineColor: [235, 235, 235],
+          },
+        },
+      ]);
+    }
 
     const specs = item.product.specs ?? [];
     if (specs.length) {

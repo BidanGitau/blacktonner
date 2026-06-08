@@ -13,11 +13,15 @@ import {
   getUniqueBrands,
 } from "~/components/products-page/products-page-utils";
 import { useProducts } from "~/lib/queries";
+import { pageMeta } from "~/lib/seo";
 
-export const meta: MetaFunction = () => [
-  { title: "Products — Blacktoner" },
-  { name: "description", content: "Browse laptops, printers, cartridges, and accessories." },
-];
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: "All Products — Laptops, Printers, Toner & Accessories | Blacktoner",
+    description:
+      "Browse the full Blacktoner catalogue — laptops, printers, toner cartridges and accessories from HP, Dell, Lenovo, Canon, Epson and more. Same-day delivery in Nairobi.",
+    path: "/products",
+  });
 
 export default function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();

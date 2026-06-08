@@ -8,11 +8,15 @@ import { HeroSection } from "~/components/home/HeroSection";
 import { HomeTrustSection } from "~/components/home/HomeTrustSection";
 import { CATEGORIES } from "~/components/home/home-data";
 import { useProducts } from "~/lib/queries";
+import { pageMeta } from "~/lib/seo";
 
-export const meta: MetaFunction = () => [
-  { title: "Blacktoner — Laptops, Printers & Cartridges in Kenya" },
-  { name: "description", content: "Your one-stop tech shop — laptops, printers, toners, and accessories at the best prices in Kenya." },
-];
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: "Blacktoner — Laptops, Printers & Cartridges in Kenya",
+    description:
+      "Your one-stop tech shop — laptops, printers, toners, and accessories at the best prices in Kenya. Genuine stock, same-day Nairobi delivery, pay on delivery.",
+    path: "/",
+  });
 
 export default function Home() {
   const [slide, setSlide] = useState(0);

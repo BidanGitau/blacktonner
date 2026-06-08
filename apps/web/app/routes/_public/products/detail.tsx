@@ -1,6 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
 import { useParams } from "react-router";
-import type { MetaFunction } from "react-router";
 import { ProductBreadcrumb } from "~/components/product-detail/ProductBreadcrumb";
 import { ProductDetailLoading } from "~/components/product-detail/ProductDetailLoading";
 import { ProductDetailNotFound } from "~/components/product-detail/ProductDetailNotFound";
@@ -11,8 +10,45 @@ import { ProductStickyBar } from "~/components/product-detail/ProductStickyBar";
 import { useProduct, useProducts } from "~/lib/queries";
 import { DELIVERY_FEES, useCartStore } from "~/store/cart";
 import { useWishlistStore } from "~/store/wishlist";
+import { pageMeta } from "~/lib/seo";
+import { serverFetch } from "~/lib/server-api";
+import type { Product } from "~/types";
+import type { Route } from "./+types/detail";
 
-export const meta: MetaFunction = () => [{ title: "Product — Blacktoner" }];
+export async function loader({ params }: Route.LoaderArgs) {
+  const slug = params.slug;
+  if (!slug) throw new Response("Not Found", { status: 404 });
+  try {
+    const product = await serverFetch<Product>(`/products/${slug}`);
+    return { product };
+  } catch {
+    return { product: null };
+  }
+}
+
+export const meta: Route.MetaFunction = ({ data, params }) => {
+  const product = data?.product;
+  if (!product) {
+    return pageMeta({
+      title: "Product Not Found — Blacktoner",
+      description: "We couldn't find that product. Browse our latest laptops, printers and cartridges.",
+      path: `/products/${params.slug ?? ""}`,
+    });
+  }
+  const title =
+    product.metaTitle?.trim() ||
+    `${product.name} — ${product.brand} | Blacktoner Kenya`;
+  const description =
+    product.metaDescription?.trim() ||
+    `${product.name} at KES ${product.price.toLocaleString()}. ${product.description.slice(0, 140).trim()}${product.description.length > 140 ? "…" : ""}`;
+  return pageMeta({
+    title,
+    description,
+    path: `/products/${product.slug}`,
+    image: product.images?.[0],
+    type: "product",
+  });
+};
 
 export default function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();

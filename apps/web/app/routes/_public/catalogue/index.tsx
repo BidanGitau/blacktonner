@@ -5,12 +5,20 @@ import { Check, Download, FileText, Loader2, Minus, Plus, Search, X } from "luci
 import { useCategories, useProducts } from "~/lib/queries";
 import { exportCataloguePdf } from "~/lib/catalogue-pdf";
 import { useCatalogueStore } from "~/store/catalogue";
+import { api } from "~/lib/api";
 import type { Product } from "~/types";
 
 export const meta: MetaFunction = () => [
   { title: "Build Your Catalogue — Blacktoner" },
   { name: "description", content: "Pick products, set quantities, and download a clean PDF catalogue to plan your budget." },
 ];
+
+function descriptionPoints(description: string) {
+  return description
+    .split(/\r?\n|(?<=\.)\s+/)
+    .map((line) => line.replace(/^[•·-]\s*/, "").trim())
+    .filter(Boolean);
+}
 
 export default function CataloguePage() {
   const [search, setSearch] = useState("");
@@ -47,8 +55,18 @@ export default function CataloguePage() {
     if (!items.length) return;
     setExporting(true);
     try {
+      const hydratedItems = await Promise.all(
+        items.map(async (item) => {
+          try {
+            const { data: product } = await api.get<Product>(`/products/${item.product.id}`);
+            return { ...item, product };
+          } catch {
+            return item;
+          }
+        }),
+      );
       await exportCataloguePdf({
-        items,
+        items: hydratedItems,
         preparedFor: preparedFor.trim() || undefined,
         notes: notes.trim() || undefined,
       });
@@ -248,6 +266,13 @@ export default function CataloguePage() {
                           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-black/40">
                             {item.product.sku}
                           </p>
+                          {item.product.description ? (
+                            <ul className="mt-1 space-y-0.5 text-[10px] leading-relaxed text-black/50">
+                              {descriptionPoints(item.product.description).slice(0, 3).map((point) => (
+                                <li key={point}>· {point}</li>
+                              ))}
+                            </ul>
+                          ) : null}
                           <div className="mt-2 flex items-center justify-between gap-2">
                             <div className="flex items-center border border-black/15">
                               <button

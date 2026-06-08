@@ -30,7 +30,7 @@ export const emptyProduct: ProductFormValue = {
 export function productToForm(p: Product): ProductFormValue {
   return {
     name: p.name, slug: p.slug, sku: p.sku, brand: p.brand,
-    description: p.description ?? "",
+    description: normalizeDescriptionPoints(p.description ?? "").join("\n"),
     price: String(p.price),
     originalPrice: p.originalPrice != null ? String(p.originalPrice) : "",
     costPrice: String(p.costPrice),
@@ -56,7 +56,7 @@ export function formToPayload(form: ProductFormValue) {
     slug: form.slug.trim(),
     sku: form.sku.trim(),
     brand: form.brand.trim(),
-    description: form.description.trim(),
+    description: normalizeDescriptionPoints(form.description).join("\n"),
     price: Number(form.price),
     originalPrice: form.originalPrice ? Number(form.originalPrice) : null,
     costPrice: Number(form.costPrice),
@@ -81,6 +81,18 @@ export function formToPayload(form: ProductFormValue) {
 
 function toSlug(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+function normalizeDescriptionPoints(description: string) {
+  return description
+    .split(/\r?\n|(?<=\.)\s+/)
+    .map((line) => line.replace(/^[•·-]\s*/, "").trim())
+    .filter(Boolean);
+}
+
+function descriptionRows(description: string) {
+  if (!description.trim()) return [""];
+  return description.split(/\r?\n/).map((line) => line.replace(/^[•·-]\s*/, ""));
 }
 
 const BADGE_COLORS: Record<string, string> = {
@@ -206,13 +218,13 @@ export function ProductForm({
             </Field>
           </div>
 
-          <Field label="Description">
-            <textarea
+          <Field
+            label="Description points"
+            hint="Add one point per row. These appear as bullets on the product page and catalogue PDF."
+          >
+            <DescriptionPointsEditor
               value={form.description}
-              onChange={(e) => set("description", e.target.value)}
-              rows={4}
-              placeholder="Describe this product…"
-              className={textareaCls("description")}
+              onChange={(value) => set("description", value)}
             />
           </Field>
         </Section>
@@ -423,6 +435,61 @@ function Field({
       {children}
       {hint && !error && <p className="text-xs text-black/45">{hint}</p>}
       {error && <p className="text-xs text-red-500">{error}</p>}
+    </div>
+  );
+}
+
+function DescriptionPointsEditor({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const rows = descriptionRows(value);
+
+  function updateRow(index: number, nextValue: string) {
+    const next = [...rows];
+    next[index] = nextValue;
+    onChange(next.join("\n"));
+  }
+
+  function removeRow(index: number) {
+    const next = rows.filter((_, i) => i !== index);
+    onChange((next.length ? next : [""]).join("\n"));
+  }
+
+  return (
+    <div className="space-y-2">
+      {rows.map((point, index) => (
+        <div key={index} className="flex items-center gap-2">
+          <span className="flex h-9 w-8 shrink-0 items-center justify-center rounded-md border border-stone-200 bg-stone-50 text-xs font-bold text-black/45">
+            {index + 1}
+          </span>
+          <input
+            value={point}
+            onChange={(e) => updateRow(index, e.target.value)}
+            placeholder="e.g. Fast wireless printing for small offices"
+            className="h-9 flex-1 rounded-md border border-stone-200 bg-white px-3 text-sm text-black focus:outline-none focus:ring-1 focus:ring-black/40"
+          />
+          <button
+            type="button"
+            onClick={() => removeRow(index)}
+            disabled={rows.length === 1 && !point.trim()}
+            className="flex h-9 w-9 items-center justify-center rounded-md text-black/40 transition-colors hover:bg-red-50 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black/40"
+            aria-label="Remove description point"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        onClick={() => onChange([...rows, ""].join("\n"))}
+        className="eyebrow-xs flex items-center gap-1.5 text-black hover:text-black/60"
+      >
+        <Plus className="h-3.5 w-3.5" /> Add description point
+      </button>
     </div>
   );
 }
