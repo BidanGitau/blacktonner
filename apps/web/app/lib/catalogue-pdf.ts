@@ -32,6 +32,33 @@ function formatDescriptionList(description: string) {
     .join("\n");
 }
 
+function drawFooter(
+  doc: jsPDF,
+  pageWidth: number,
+  pageHeight: number,
+  margin: number,
+  page: number,
+  totalPages: number,
+) {
+  const footerY = pageHeight - 44;
+
+  doc.setDrawColor(232);
+  doc.setLineWidth(0.5);
+  doc.line(margin, footerY - 12, pageWidth - margin, footerY - 12);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(7.5);
+  doc.setTextColor(55);
+  doc.text(`${BRAND.name} · ${BRAND.address}`, margin, footerY);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  doc.setTextColor(130);
+  doc.text(BRAND.domain, margin, footerY + 11);
+  doc.text(`${BRAND.phone} · ${BRAND.email}`, pageWidth - margin, footerY, { align: "right" });
+  doc.text(`Page ${page} of ${totalPages}`, pageWidth - margin, footerY + 11, { align: "right" });
+}
+
 export async function exportCataloguePdf({
   items,
   preparedFor,
@@ -211,71 +238,77 @@ export async function exportCataloguePdf({
   });
 
   const tableEndY = (doc as any).lastAutoTable.finalY ?? startY + 40;
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const footerTop = pageHeight - 70;
 
   // Totals block
-  const totalsY = tableEndY + 16;
-  doc.setDrawColor(20);
-  doc.setLineWidth(1.2);
-  doc.line(pageWidth - margin - 200, totalsY, pageWidth - margin, totalsY);
+  const summaryWidth = 230;
+  const summaryHeight = 108;
+  const summaryX = pageWidth - margin - summaryWidth;
+  let summaryY = tableEndY + 18;
+  if (summaryY + summaryHeight > footerTop) {
+    doc.addPage();
+    summaryY = margin;
+  }
+
+  const totalQty = items.reduce((sum, i) => sum + i.quantity, 0);
+  doc.setFillColor(250, 250, 249);
+  doc.rect(summaryX, summaryY, summaryWidth, summaryHeight, "F");
+  doc.setDrawColor(232);
+  doc.setLineWidth(0.5);
+  doc.rect(summaryX, summaryY, summaryWidth, summaryHeight);
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
+  doc.setFontSize(8);
   doc.setTextColor(120);
-  doc.text("ESTIMATED TOTAL", pageWidth - margin - 200, totalsY + 18, { charSpace: 1.5 });
-
-  doc.setFontSize(16);
-  doc.setTextColor(20);
-  doc.text(formatKES(subtotal), pageWidth - margin, totalsY + 18, { align: "right" });
+  doc.text("SUMMARY", summaryX + 12, summaryY + 16, { charSpace: 1.3 });
 
   doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  doc.setTextColor(115);
+  doc.text("Selected products", summaryX + 12, summaryY + 35);
+  doc.text(String(items.length), summaryX + summaryWidth - 12, summaryY + 35, { align: "right" });
+  doc.text("Total quantity", summaryX + 12, summaryY + 51);
+  doc.text(String(totalQty), summaryX + summaryWidth - 12, summaryY + 51, { align: "right" });
+
+  doc.setFillColor(20, 20, 20);
+  doc.rect(summaryX, summaryY + 62, summaryWidth, 26, "F");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
+  doc.setTextColor(255);
+  doc.text("ESTIMATED TOTAL", summaryX + 12, summaryY + 79, { charSpace: 1.1 });
+  doc.setFontSize(12);
+  doc.text(formatKES(subtotal), summaryX + summaryWidth - 12, summaryY + 79, { align: "right" });
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
   doc.setTextColor(150);
-  doc.text(
-    "Prices valid for 7 days · Excludes delivery & taxes",
-    pageWidth - margin,
-    totalsY + 36,
-    { align: "right" },
-  );
+  doc.text("Prices valid for 7 days. Excludes delivery and taxes.", summaryX + 12, summaryY + 102);
 
   // Notes
   if (notes?.trim()) {
-    const notesY = totalsY + 60;
+    let notesY = summaryY + 126;
+    const split = doc.splitTextToSize(notes.trim(), pageWidth - margin * 2);
+    if (notesY + split.length * 11 > footerTop) {
+      doc.addPage();
+      notesY = margin;
+    }
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
     doc.setTextColor(120);
     doc.text("NOTES", margin, notesY, { charSpace: 1.5 });
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    doc.setTextColor(40);
-    const split = doc.splitTextToSize(notes.trim(), pageWidth - margin * 2);
+    doc.setFontSize(9);
+    doc.setTextColor(70);
     doc.text(split, margin, notesY + 14);
   }
 
   // Footer
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const footerY = pageHeight - 36;
-  doc.setDrawColor(230);
-  doc.setLineWidth(0.5);
-  doc.line(margin, footerY - 18, pageWidth - margin, footerY - 18);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8);
-  doc.setTextColor(60);
-  doc.text(
-    `${BRAND.name}  ·  ${BRAND.address}`,
-    margin,
-    footerY - 4,
-  );
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(120);
-  doc.text(
-    `${BRAND.phone}  ·  ${BRAND.email}  ·  ${BRAND.domain}`,
-    margin,
-    footerY + 8,
-  );
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
-  doc.setTextColor(150);
-  doc.text(`Page 1`, pageWidth - margin, footerY + 8, { align: "right" });
+  const totalPages = doc.getNumberOfPages();
+  for (let page = 1; page <= totalPages; page++) {
+    doc.setPage(page);
+    drawFooter(doc, pageWidth, pageHeight, margin, page, totalPages);
+  }
 
   const filename = `Blacktoner-Catalogue-${today.toISOString().slice(0, 10)}.pdf`;
   doc.save(filename);
