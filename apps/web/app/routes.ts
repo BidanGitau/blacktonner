@@ -32,6 +32,7 @@ export default [
   // Admin dashboard
   layout("routes/_admin/layout.tsx", [
     route("admin", "routes/_admin/dashboard.tsx"),
+    route("admin/activity", "routes/_admin/activity.tsx"),
     route("admin/orders", "routes/_admin/orders/index.tsx"),
     route("admin/orders/:id", "routes/_admin/orders/detail.tsx"),
     route("admin/products", "routes/_admin/products/index.tsx"),

@@ -1,4 +1,5 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Request } from 'express';
 import { InvoicesService } from './invoices.service';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
@@ -29,17 +30,22 @@ export class InvoicesController {
   }
 
   @Post()
-  create(@Body() dto: any) {
-    return this.invoices.create(dto);
+  create(@Body() dto: any, @Req() req: Request) {
+    return this.invoices.create(dto, (req as any).user);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: any) {
-    return this.invoices.update(id, dto);
+  update(@Param('id') id: string, @Body() dto: any, @Req() req: Request) {
+    return this.invoices.update(id, dto, (req as any).user);
+  }
+
+  @Post(':id/payments')
+  addPayment(@Param('id') id: string, @Body() dto: any, @Req() req: Request) {
+    return this.invoices.addPayment(id, dto, (req as any).user);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.invoices.remove(id);
+  remove(@Param('id') id: string, @Req() req: Request) {
+    return this.invoices.remove(id, (req as any).user);
   }
 }

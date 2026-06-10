@@ -11,28 +11,46 @@ interface Props {
   hasPendingReport: boolean;
   onAdvance: (next: TicketStatus) => void;
   disabled?: boolean;
+  canCancel?: boolean;
+  allowedNextStatuses?: TicketStatus[];
 }
 
-export function TicketStatusStrip({ current, hasReport, hasPendingReport, onAdvance, disabled }: Props) {
+export function TicketStatusStrip({
+  current,
+  hasReport,
+  hasPendingReport,
+  onAdvance,
+  disabled,
+  canCancel = true,
+  allowedNextStatuses,
+}: Props) {
   return (
     <nav className="mb-6 flex flex-wrap items-center gap-2">
       {PIPELINE_ORDER.map((s) => {
         const isCurrent = s === current;
         const isPast = PIPELINE_ORDER.indexOf(s) < PIPELINE_ORDER.indexOf(current);
         const isResolveLocked = s === "resolved" && !hasReport && !hasPendingReport;
+        const isAllowed = isCurrent || !allowedNextStatuses || allowedNextStatuses.includes(s);
+        const isDisabled = disabled || !isAllowed || isResolveLocked;
         return (
           <button
             key={s}
             type="button"
             onClick={() => onAdvance(s)}
-            disabled={disabled}
-            title={isResolveLocked ? "Attach a resolution report first" : undefined}
+            disabled={isDisabled}
+            title={
+              isResolveLocked
+                ? "Attach a resolution report first"
+                : !isAllowed
+                ? "Not available at this step"
+                : undefined
+            }
             className={`px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
               isCurrent
                 ? "bg-black text-white"
-                : isPast
-                ? "bg-stone-100 text-black/55 hover:bg-stone-200"
-                : isResolveLocked
+              : isPast
+                ? `bg-stone-100 text-black/55 ${isDisabled ? "" : "hover:bg-stone-200"}`
+                : isDisabled
                 ? "border border-stone-200 bg-white text-black/30"
                 : "border border-stone-200 bg-white text-black/55 hover:border-black hover:text-black"
             }`}
@@ -41,19 +59,23 @@ export function TicketStatusStrip({ current, hasReport, hasPendingReport, onAdva
           </button>
         );
       })}
-      <span className="mx-1 h-4 w-px bg-stone-200" />
-      <button
-        type="button"
-        onClick={() => onAdvance("cancelled")}
-        disabled={disabled || current === "cancelled"}
-        className={`inline-flex items-center gap-1 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
-          current === "cancelled"
-            ? "bg-red-600 text-white"
-            : "border border-stone-200 bg-white text-black/55 hover:border-red-600 hover:text-red-600"
-        }`}
-      >
-        <X className="h-3 w-3" /> Cancel
-      </button>
+      {canCancel && (
+        <>
+          <span className="mx-1 h-4 w-px bg-stone-200" />
+          <button
+            type="button"
+            onClick={() => onAdvance("cancelled")}
+            disabled={disabled || current === "cancelled" || (allowedNextStatuses ? !allowedNextStatuses.includes("cancelled") : false)}
+            className={`inline-flex items-center gap-1 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
+              current === "cancelled"
+                ? "bg-red-600 text-white"
+                : "border border-stone-200 bg-white text-black/55 hover:border-red-600 hover:text-red-600 disabled:text-black/30 disabled:hover:border-stone-200"
+            }`}
+          >
+            <X className="h-3 w-3" /> Cancel
+          </button>
+        </>
+      )}
     </nav>
   );
 }

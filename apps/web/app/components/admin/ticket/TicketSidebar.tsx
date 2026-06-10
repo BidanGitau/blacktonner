@@ -18,10 +18,14 @@ interface Props {
   onClose: () => void;
   onDelete: () => void;
   deletePending: boolean;
+  canRoute?: boolean;
+  canClose?: boolean;
+  canDelete?: boolean;
 }
 
 export function TicketSidebar({
   ticket, techs, pending, onPriorityChange, onAssign, onSchedule, onClose, onDelete, deletePending,
+  canRoute = true, canClose = true, canDelete = true,
 }: Props) {
   const overdue = ticket.scheduledFor
     && new Date(ticket.scheduledFor) < new Date()
@@ -71,7 +75,7 @@ export function TicketSidebar({
           <select
             value={ticket.priority}
             onChange={(e) => onPriorityChange(e.target.value as TicketPriority)}
-            disabled={pending}
+            disabled={pending || !canRoute}
             className={fieldCls}
           >
             {(Object.entries(TICKET_PRIORITY_LABELS) as [TicketPriority, string][]).map(([v, l]) => (
@@ -85,7 +89,7 @@ export function TicketSidebar({
           <select
             value={ticket.assignedTo?.id ?? ""}
             onChange={(e) => onAssign(e.target.value)}
-            disabled={pending}
+            disabled={pending || !canRoute}
             className={fieldCls}
           >
             <option value="">Unassigned</option>
@@ -130,30 +134,32 @@ export function TicketSidebar({
         <div className="rounded-md border border-emerald-200 bg-emerald-50 p-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-700">Close Out</p>
           <p className="mt-2 text-xs text-emerald-900/75">
-            Resolution submitted. Mark closed once the customer has signed off.
+            Resolution submitted. Admin closes the ticket after customer sign-off.
           </p>
           <Button
             type="button"
             onClick={onClose}
-            disabled={pending}
+            disabled={pending || !canClose}
             className="mt-3 h-9 w-full bg-emerald-600 hover:bg-emerald-700"
           >
-            <CheckCircle2 className="h-3.5 w-3.5" /> Close Ticket
+            <CheckCircle2 className="h-3.5 w-3.5" /> Admin Sign-Off
           </Button>
         </div>
       )}
 
-      <div className="rounded-md border border-red-200 bg-red-50 p-5">
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-red-700">Danger Zone</p>
-        <button
-          type="button"
-          onClick={onDelete}
-          disabled={deletePending}
-          className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 border border-red-300 bg-white text-[11px] font-bold uppercase tracking-[0.2em] text-red-600 hover:bg-red-100 disabled:opacity-60"
-        >
-          <Trash2 className="h-3.5 w-3.5" /> Delete Ticket
-        </button>
-      </div>
+      {canDelete && (
+        <div className="rounded-md border border-red-200 bg-red-50 p-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-red-700">Danger Zone</p>
+          <button
+            type="button"
+            onClick={onDelete}
+            disabled={deletePending}
+            className="mt-3 inline-flex h-9 w-full items-center justify-center gap-2 border border-red-300 bg-white text-[11px] font-bold uppercase tracking-[0.2em] text-red-600 hover:bg-red-100 disabled:opacity-60"
+          >
+            <Trash2 className="h-3.5 w-3.5" /> Delete Ticket
+          </button>
+        </div>
+      )}
     </aside>
   );
 }

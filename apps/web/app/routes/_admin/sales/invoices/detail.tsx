@@ -7,18 +7,21 @@ import {
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { exportInvoicePdf } from "~/lib/invoice-pdf";
-import { useDeleteInvoice, useInvoice, useUpdateInvoice } from "~/lib/queries";
+import { useAddInvoicePayment, useDeleteInvoice, useInvoice, useUpdateInvoice } from "~/lib/queries";
 import { formatDate, formatKES } from "~/lib/admin-ui";
-import { INVOICE_STATUS_COLORS, INVOICE_STATUS_LABELS, type InvoiceStatus } from "~/types";
+import { INVOICE_STATUS_COLORS, INVOICE_STATUS_LABELS, PAYMENT_METHOD_LABELS, type InvoiceStatus, type PaymentMethod } from "~/types";
 
 export default function InvoiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { data: invoice, isLoading } = useInvoice(id ?? "");
   const update = useUpdateInvoice();
+  const addPayment = useAddInvoicePayment();
   const remove = useDeleteInvoice();
   const [downloading, setDownloading] = useState(false);
   const [paymentInput, setPaymentInput] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("mpesa");
+  const [paymentReference, setPaymentReference] = useState("");
 
   if (isLoading || !invoice) {
     return (
@@ -43,8 +46,15 @@ export default function InvoiceDetailPage() {
     if (!invoice) return;
     const amount = Number(paymentInput || 0);
     if (amount <= 0) return;
-    const next = paid + amount;
-    update.mutate({ id: invoice.id, paidAmount: Math.min(next, total) }, { onSuccess: () => setPaymentInput("") });
+    addPayment.mutate(
+      {
+        id: invoice.id,
+        amount,
+        method: paymentMethod,
+        reference: paymentReference.trim() || null,
+      },
+      { onSuccess: () => { setPaymentInput(""); setPaymentReference(""); } },
+    );
   }
 
   function transition(status: InvoiceStatus) {
@@ -129,19 +139,24 @@ export default function InvoiceDetailPage() {
                 ))}
               </tbody>
             </table>
-            <div className="border-t border-stone-200 bg-stone-50/40 px-5 py-4 space-y-1.5">
-              <Row label="Subtotal" value={formatKES(invoice.subtotal)} />
-              {Number(invoice.taxAmount) > 0 && <Row label={`Tax (${Number(invoice.taxRate)}%)`} value={formatKES(invoice.taxAmount)} muted />}
-              <div className="flex justify-between border-t-2 border-black pt-2">
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-black/45">Total</span>
-                <span className="font-black tabular-nums text-black" style={{ fontFamily: "var(--font-display)" }}>{formatKES(total)}</span>
+            <div className="border-t border-stone-200 bg-stone-50/50 px-5 py-5">
+              <div className="ml-auto w-full max-w-sm overflow-hidden rounded-md border border-stone-200 bg-white shadow-sm">
+                <div className="border-b border-stone-100 px-4 py-3">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/45">Invoice Summary</p>
+                </div>
+                <div className="space-y-2 px-4 py-3">
+                  <Row label="Subtotal" value={formatKES(invoice.subtotal)} muted />
+                  {Number(invoice.taxAmount) > 0 && <Row label={`Tax (${Number(invoice.taxRate)}%)`} value={formatKES(invoice.taxAmount)} muted />}
+                </div>
+                <div className="flex items-baseline justify-between bg-black px-4 py-3 text-white">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/70">Total</span>
+                  <span className="font-black tabular-nums" style={{ fontFamily: "var(--font-display)" }}>{formatKES(total)}</span>
+                </div>
+                <div className="space-y-2 px-4 py-3">
+                  {paid > 0 && <Row label="Paid" value={`- ${formatKES(paid)}`} muted />}
+                  <Row label={paid > 0 ? "Balance Due" : "Amount Due"} value={formatKES(Math.max(balance, 0))} bold />
+                </div>
               </div>
-              {paid > 0 && (
-                <>
-                  <Row label="Paid" value={`- ${formatKES(paid)}`} muted />
-                  <Row label="Balance" value={formatKES(balance)} bold />
-                </>
-              )}
             </div>
           </section>
 
@@ -181,7 +196,7 @@ export default function InvoiceDetailPage() {
             <div className="rounded-md border border-stone-200 bg-white p-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-black/45">Record Payment</p>
               <p className="mt-1 text-xs text-black/55">Outstanding · {formatKES(balance)}</p>
-              <div className="mt-3 flex gap-2">
+              <div className="mt-3 grid gap-2">
                 <input
                   type="number" min={0} step="0.01"
                   value={paymentInput}
@@ -189,9 +204,44 @@ export default function InvoiceDetailPage() {
                   placeholder="Amount"
                   className="h-9 flex-1 border border-stone-200 bg-white px-3 text-sm focus:border-black focus:outline-none"
                 />
-                <Button onClick={recordPayment} disabled={update.isPending || !paymentInput}>
+                <select
+                  value={paymentMethod}
+                  onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
+                  className="h-9 border border-stone-200 bg-white px-3 text-sm focus:border-black focus:outline-none"
+                >
+                  {(Object.entries(PAYMENT_METHOD_LABELS) as [PaymentMethod, string][]).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+                <input
+                  value={paymentReference}
+                  onChange={(e) => setPaymentReference(e.target.value)}
+                  placeholder="Reference / M-Pesa code"
+                  className="h-9 flex-1 border border-stone-200 bg-white px-3 text-sm focus:border-black focus:outline-none"
+                />
+                <Button onClick={recordPayment} disabled={addPayment.isPending || !paymentInput}>
                   Add
                 </Button>
+              </div>
+            </div>
+          )}
+
+          {(invoice.payments ?? []).length > 0 && (
+            <div className="rounded-md border border-stone-200 bg-white p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-black/45">Payments</p>
+              <div className="mt-3 space-y-2">
+                {invoice.payments!.map((payment) => (
+                  <div key={payment.id} className="border-b border-stone-100 pb-2 last:border-0 last:pb-0">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-semibold tabular-nums text-black">{formatKES(payment.amount)}</p>
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-black/40">{PAYMENT_METHOD_LABELS[payment.method]}</p>
+                    </div>
+                    <p className="mt-0.5 text-xs text-black/50">
+                      {formatDate(payment.createdAt)}
+                      {payment.reference ? ` · ${payment.reference}` : ""}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           )}

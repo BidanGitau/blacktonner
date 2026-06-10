@@ -14,6 +14,7 @@ import { CustomersModule } from './customers/customers.module';
 import { InvoicesModule } from './invoices/invoices.module';
 import { TicketsModule } from './tickets/tickets.module';
 import { TeamModule } from './team/team.module';
+import { ActivityModule } from './activity/activity.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { TeamModule } from './team/team.module';
     InvoicesModule,
     TicketsModule,
     TeamModule,
+    ActivityModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -17,3 +17,4 @@ export * from "./customers";
 export * from "./invoices";
 export * from "./tickets";
 export * from "./team";
+export * from "./activity";

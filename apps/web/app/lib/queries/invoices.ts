@@ -65,6 +65,20 @@ export function useUpdateInvoice() {
   });
 }
 
+export function useAddInvoicePayment() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...payload }: any) =>
+      api.post<Invoice>(`/admin/invoices/${id}/payments`, payload).then((r) => r.data),
+    onSuccess: (_, vars: any) => {
+      qc.invalidateQueries({ queryKey: invoiceKeys.all });
+      qc.invalidateQueries({ queryKey: invoiceKeys.detail(vars.id) });
+      qc.invalidateQueries({ queryKey: invoiceKeys.stats });
+    },
+    meta: { toast: { success: "Payment recorded" } },
+  });
+}
+
 export function useDeleteInvoice() {
   const qc = useQueryClient();
   return useMutation({

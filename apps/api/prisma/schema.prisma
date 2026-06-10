@@ -98,6 +98,25 @@ enum TicketPriority {
   urgent
 }
 
+enum PaymentMethod {
+  cash
+  mpesa
+  bank_transfer
+  card
+  cheque
+  other
+}
+
+enum TicketPartStatus {
+  requested
+  approved
+  rejected
+  ordered
+  received
+  used
+  cancelled
+}
+
 model User {
   id            String      @id @default(cuid())
   name          String
@@ -113,9 +132,14 @@ model User {
   createdLeads  Lead[]      @relation("LeadCreatedBy")
   leadActivity  LeadActivity[]
   invoices      Invoice[]
+  invoicePayments InvoicePayment[]
   ticketsRaised   Ticket[]      @relation("TicketRaisedBy")
   ticketsAssigned Ticket[]      @relation("TicketAssignedTo")
   ticketUpdates   TicketUpdate[]
+  ticketPartsRequested TicketPartRequest[] @relation("TicketPartRequestedBy")
+  ticketPartsApproved  TicketPartRequest[] @relation("TicketPartApprovedBy")
+  ticketsClosed        Ticket[]            @relation("TicketClosedBy")
+  activityLogs         ActivityLog[]
   createdAt     DateTime    @default(now())
   updatedAt     DateTime    @updatedAt
 }
@@ -158,6 +182,7 @@ model Product {
   catalogueItems  CatalogueItem[]
   invoiceItems    InvoiceItem[]
   tickets         Ticket[]
+  ticketPartRequests TicketPartRequest[]
   prices          CompetitorPrice[]
   priceHistory    PriceHistory[]
   createdAt       DateTime            @default(now())
@@ -314,6 +339,7 @@ model Customer {
   invoices  Invoice[]
   tickets   Ticket[]
   leads     Lead[]
+  activityLogs ActivityLog[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
 
@@ -327,6 +353,7 @@ model Invoice {
   customer    Customer      @relation(fields: [customerId], references: [id])
   customerId  String
   items       InvoiceItem[]
+  payments    InvoicePayment[]
   status      InvoiceStatus @default(draft)
   subtotal    Decimal       @db.Decimal(12, 2)
   taxRate     Decimal       @default(0) @db.Decimal(5, 2)
@@ -335,6 +362,9 @@ model Invoice {
   paidAmount  Decimal       @default(0) @db.Decimal(12, 2)
   dueDate     DateTime?
   notes       String?
+  cancelledAt DateTime?
+  cancellationReason String?
+  deletedAt   DateTime?
   createdBy   User?         @relation(fields: [createdById], references: [id])
   createdById String?
   createdAt   DateTime      @default(now())
@@ -358,6 +388,22 @@ model InvoiceItem {
   total       Decimal  @db.Decimal(12, 2)
 }
 
+model InvoicePayment {
+  id           String        @id @default(cuid())
+  invoice      Invoice       @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoiceId    String
+  amount       Decimal       @db.Decimal(12, 2)
+  method       PaymentMethod @default(other)
+  reference    String?
+  notes        String?
+  receivedBy   User?         @relation(fields: [receivedById], references: [id])
+  receivedById String?
+  createdAt    DateTime      @default(now())
+
+  @@index([invoiceId, createdAt])
+  @@index([method])
+}
+
 model Ticket {
   id           String         @id @default(cuid())
   number       String         @unique
@@ -376,9 +422,17 @@ model Ticket {
   scheduledFor DateTime?
   resolvedAt   DateTime?
   closedAt     DateTime?
+  closedBy     User?          @relation("TicketClosedBy", fields: [closedById], references: [id])
+  closedById   String?
+  closeReason  String?
+  customerSignoffName String?
+  customerSignoffAt   DateTime?
+  customerSignoffNotes String?
+  customerSignatureUrl String?
   reportUrl    String?
   reportNotes  String?
   updates      TicketUpdate[]
+  partRequests TicketPartRequest[]
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
 
@@ -399,4 +453,47 @@ model TicketUpdate {
   createdAt  DateTime      @default(now())
 
   @@index([ticketId, createdAt])
+}
+
+model TicketPartRequest {
+  id           String           @id @default(cuid())
+  ticket       Ticket           @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  ticketId     String
+  product      Product?         @relation(fields: [productId], references: [id])
+  productId    String?
+  description  String
+  quantity     Int              @default(1)
+  status       TicketPartStatus @default(requested)
+  eta          DateTime?
+  notes        String?
+  requestedBy  User?            @relation("TicketPartRequestedBy", fields: [requestedById], references: [id])
+  requestedById String?
+  approvedBy   User?            @relation("TicketPartApprovedBy", fields: [approvedById], references: [id])
+  approvedById String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([ticketId])
+  @@index([status])
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  module      String
+  action      String
+  entityType  String
+  entityId    String?
+  summary     String
+  metadata    Json?
+  actor       User?    @relation(fields: [actorId], references: [id])
+  actorId     String?
+  actorName   String?
+  actorRole   Role?
+  customer    Customer? @relation(fields: [customerId], references: [id])
+  customerId  String?
+  createdAt   DateTime @default(now())
+
+  @@index([module, createdAt])
+  @@index([entityType, entityId])
+  @@index([customerId, createdAt])
 }

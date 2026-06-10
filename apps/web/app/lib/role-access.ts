@@ -13,6 +13,7 @@ export const ROLE_ACCESS: Record<StaffRole, string[]> = {
   admin: ["/admin"],
   sales: [
     "/admin/sales",
+    "/admin/activity",
     "/admin/maintenance/tickets",
     "/admin/sales/customers",
   ],

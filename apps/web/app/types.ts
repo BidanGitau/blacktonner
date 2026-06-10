@@ -264,12 +264,35 @@ export interface InvoiceItem {
   total: number;
 }
 
+export type PaymentMethod = "cash" | "mpesa" | "bank_transfer" | "card" | "cheque" | "other";
+
+export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  cash: "Cash",
+  mpesa: "M-Pesa",
+  bank_transfer: "Bank Transfer",
+  card: "Card",
+  cheque: "Cheque",
+  other: "Other",
+};
+
+export interface InvoicePayment {
+  id: string;
+  invoiceId: string;
+  amount: number;
+  method: PaymentMethod;
+  reference: string | null;
+  notes: string | null;
+  receivedBy?: { id: string; name: string } | null;
+  createdAt: string;
+}
+
 export interface Invoice {
   id: string;
   number: string;
   customerId: string;
   customer?: Customer;
   items?: InvoiceItem[];
+  payments?: InvoicePayment[];
   status: InvoiceStatus;
   subtotal: number;
   taxRate: number;
@@ -278,6 +301,9 @@ export interface Invoice {
   paidAmount: number;
   dueDate: string | null;
   notes: string | null;
+  cancelledAt?: string | null;
+  cancellationReason?: string | null;
+  deletedAt?: string | null;
   createdBy?: { id: string; name: string } | null;
   createdAt: string;
   updatedAt: string;
@@ -297,6 +323,17 @@ export type TicketStatus =
   | "resolved" | "closed" | "cancelled";
 
 export type TicketPriority = "low" | "normal" | "high" | "urgent";
+export type TicketPartStatus = "requested" | "approved" | "rejected" | "ordered" | "received" | "used" | "cancelled";
+
+export const TICKET_PART_STATUS_LABELS: Record<TicketPartStatus, string> = {
+  requested: "Requested",
+  approved: "Approved",
+  rejected: "Rejected",
+  ordered: "Ordered",
+  received: "Received",
+  used: "Used",
+  cancelled: "Cancelled",
+};
 
 export const TICKET_STATUS_LABELS: Record<TicketStatus, string> = {
   new_ticket:     "New",
@@ -341,6 +378,22 @@ export interface TicketUpdate {
   createdAt: string;
 }
 
+export interface TicketPartRequest {
+  id: string;
+  ticketId: string;
+  productId: string | null;
+  product?: { id: string; name: string; sku: string; stock?: number } | null;
+  description: string;
+  quantity: number;
+  status: TicketPartStatus;
+  eta: string | null;
+  notes: string | null;
+  requestedBy?: { id: string; name: string; role?: string } | null;
+  approvedBy?: { id: string; name: string; role?: string } | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface Ticket {
   id: string;
   number: string;
@@ -357,9 +410,16 @@ export interface Ticket {
   scheduledFor: string | null;
   resolvedAt: string | null;
   closedAt: string | null;
+  closedBy?: { id: string; name: string; role?: string } | null;
+  closeReason: string | null;
+  customerSignoffName: string | null;
+  customerSignoffAt: string | null;
+  customerSignoffNotes: string | null;
+  customerSignatureUrl: string | null;
   reportUrl: string | null;
   reportNotes: string | null;
   updates?: TicketUpdate[];
+  partRequests?: TicketPartRequest[];
   createdAt: string;
   updatedAt: string;
 }
@@ -368,6 +428,22 @@ export interface TicketStats {
   open: number;
   urgent: number;
   byStatus: { status: TicketStatus; count: number }[];
+}
+
+export interface ActivityLog {
+  id: string;
+  module: string;
+  action: string;
+  entityType: string;
+  entityId: string | null;
+  summary: string;
+  metadata?: Record<string, unknown> | null;
+  actor?: { id: string; name: string; role?: string } | null;
+  actorName: string | null;
+  actorRole: Role | null;
+  customer?: Pick<Customer, "id" | "name" | "phone" | "company"> | null;
+  customerId: string | null;
+  createdAt: string;
 }
 
 export type PostStatus = "draft" | "published";

@@ -3,7 +3,7 @@ import { Outlet, Link, NavLink, useNavigate, Navigate, useLocation } from "react
 import {
   LayoutDashboard, ShoppingBag, Package, Tag, DollarSign, Bot, FileText,
   Users, ChevronDown, BarChart3, PhoneCall, Receipt, UserCircle2,
-  Wrench, LogOut, ExternalLink, UsersRound, Menu, X,
+  Wrench, LogOut, ExternalLink, UsersRound, Menu, X, Activity,
 } from "lucide-react";
 import { cn } from "~/lib/utils";
 import { useAuthStore, type StaffRole } from "~/store/auth";
@@ -27,6 +27,7 @@ type NavEntry = NavItem | NavGroup;
 
 const NAV: NavEntry[] = [
   { to: "/admin",            label: "Dashboard",        icon: LayoutDashboard, end: true },
+  { to: "/admin/activity",   label: "Activity",         icon: Activity, roles: ["admin", "sales"] },
   { to: "/admin/orders",     label: "Orders",           icon: ShoppingBag },
   { to: "/admin/products",   label: "Products",         icon: Package },
   { to: "/admin/categories", label: "Categories",       icon: Tag },

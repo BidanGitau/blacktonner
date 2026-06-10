@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
-import type { Ticket, TicketStats, TicketUpdate, TicketStatus, TicketPriority } from "~/types";
+import type { Ticket, TicketPartRequest, TicketStats, TicketUpdate, TicketStatus, TicketPriority } from "~/types";
 
 export const ticketKeys = {
   all: ["tickets"] as const,
@@ -85,6 +85,32 @@ export function useAddTicketUpdate() {
       qc.invalidateQueries({ queryKey: ticketKeys.all });
     },
     meta: { toast: { success: "Update posted" } },
+  });
+}
+
+export function useAddTicketPart() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ ticketId, ...payload }: any) =>
+      api.post<TicketPartRequest>(`/admin/tickets/${ticketId}/parts`, payload).then((r) => r.data),
+    onSuccess: (_, vars: any) => {
+      qc.invalidateQueries({ queryKey: ticketKeys.detail(vars.ticketId) });
+      qc.invalidateQueries({ queryKey: ticketKeys.all });
+    },
+    meta: { toast: { success: "Part request saved" } },
+  });
+}
+
+export function useUpdateTicketPart() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ ticketId, partId, ...payload }: any) =>
+      api.patch<TicketPartRequest>(`/admin/tickets/${ticketId}/parts/${partId}`, payload).then((r) => r.data),
+    onSuccess: (_, vars: any) => {
+      qc.invalidateQueries({ queryKey: ticketKeys.detail(vars.ticketId) });
+      qc.invalidateQueries({ queryKey: ticketKeys.all });
+    },
+    meta: { toast: { success: "Part request updated" } },
   });
 }
 
