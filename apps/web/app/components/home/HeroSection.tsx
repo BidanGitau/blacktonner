@@ -2,6 +2,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router";
 
 import { CATEGORIES } from "~/components/home/home-data";
+import { FestiveBanner, FestiveSparkles } from "~/components/home/FestiveBanner";
 import type { Product } from "~/types";
 
 export function HeroSection({
@@ -25,13 +26,16 @@ export function HeroSection({
         style={{ clipPath: "polygon(8% 0, 100% 0, 100% 100%, 0% 100%)" }}
       />
 
+      <FestiveSparkles />
+
       <div className="relative z-10 grid grid-cols-1 lg:h-full lg:grid-cols-2 lg:items-center">
         {/* Text column */}
         <div className="flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-0 xl:px-16">
           <div style={{ animation: "fade-up 0.5s ease forwards" }}>
+            <FestiveBanner />
             <div className="mb-3 flex items-center gap-2">
               <span className="block h-px w-6 bg-white/25" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/40 sm:text-[10px] sm:tracking-[0.22em]">
+              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/55 sm:text-[10px] sm:tracking-[0.22em]">
                 Kenya&apos;s #1 Tech Store
               </span>
             </div>
@@ -42,7 +46,7 @@ export function HeroSection({
             >
               Shop Smart.
               <br />
-              <span className="text-white/30">Shop Fast.</span>
+              <span className="text-white/45">Shop Fast.</span>
             </h1>
 
             <p className="mt-4 max-w-md text-[10px] font-medium uppercase tracking-[0.14em] text-white/45 sm:text-[11px] sm:tracking-[0.2em]">
@@ -84,16 +88,16 @@ export function HeroSection({
                     }`}
                   >
                     <div className="flex flex-col gap-5">
-                      <div className="relative mx-auto aspect-square w-full max-w-64 overflow-hidden rounded-2xl bg-linear-to-br from-stone-50 to-stone-100 p-5 ring-1 ring-black/5 sm:max-w-72 sm:p-8 lg:max-w-80">
+                      <div className="relative mx-auto aspect-square w-full max-w-64 overflow-hidden rounded-2xl bg-linear-to-br from-white via-amber-50 to-sky-50 p-5 shadow-[0_20px_50px_-20px_rgba(250,200,0,0.45)] ring-1 ring-black/5 sm:max-w-72 sm:p-8 lg:max-w-80">
                         <span
                           aria-hidden
-                          className="absolute inset-x-8 bottom-4 h-6 rounded-full bg-black/30 blur-2xl"
+                          className="absolute inset-x-10 bottom-5 h-5 rounded-full bg-black/10 blur-xl"
                         />
                         <img
                           src={product.images[0]}
                           alt={product.name}
                           className="relative z-10 h-full w-full object-contain"
-                          style={{ filter: "drop-shadow(0 24px 32px rgba(0,0,0,0.35)) drop-shadow(0 8px 14px rgba(0,0,0,0.18))" }}
+                          style={{ filter: "drop-shadow(0 14px 18px rgba(0,0,0,0.12)) brightness(1.04) contrast(1.02) saturate(1.08)" }}
                         />
                         {(product.badge || product.originalPrice) && (
                           <div className="absolute left-3 top-3 z-20 flex flex-col gap-1.5 sm:left-4 sm:top-4">

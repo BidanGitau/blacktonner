@@ -173,6 +173,28 @@ img.rounded-full { corner-shape: round; }
   corner-shape: squircle;
 }
 
+/* Festive highlight (home hero) */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%      { opacity: 1;    transform: scale(1.25); }
+}
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.festive-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+.festive-text {
+  background: linear-gradient(90deg, #FAC800, #fff3b0, #FAC800, #ff9f43, #FAC800);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-twinkle, .festive-text { animation: none; }
+}
+
 /* Touch targets: on touch screens, grow the tappable area of small text
    links (footer, announcement bar) to ~44px without changing the layout. */
 @media (pointer: coarse) {
