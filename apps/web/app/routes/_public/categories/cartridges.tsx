@@ -7,7 +7,7 @@ export const meta: MetaFunction = () =>
   pageMeta({
     title: "Toner Cartridges & Printer Ink in Kenya | Blacktoner",
     description:
-      "Buy original and compatible toner cartridges and printer ink in Kenya. HP, Canon, Brother, Epson and more — fast Nairobi delivery, genuine yields, and bulk pricing for offices.",
+      "Buy original and compatible toner cartridges and printer ink in Kenya. HP, Kyocera, Ricoh and Konica Minolta — original and compatible, with delivery across Kenya.",
     path: "/cartridges",
   });
 
@@ -17,7 +17,7 @@ export default function CartridgesCategoryRoute() {
       slug="cartridges"
       name="Cartridges & Toner"
       tagline="Ink & Toner Done Right"
-      intro="Original and high-quality compatible cartridges for every major printer brand. From HP and Canon to Brother, Epson, Lexmark and Samsung — we hold the cartridges your printer actually uses, with real page-yield estimates and bulk pricing for offices."
+      intro="Original and compatible toner cartridges for HP, Kyocera, Ricoh and Konica Minolta printers and photocopiers. Search by your machine model and we will help you find the right toner."
       highlights={[
         {
           title: "Find By Printer Model",

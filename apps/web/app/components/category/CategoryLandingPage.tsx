@@ -1,10 +1,8 @@
-import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
 
 import { ProductCard } from "~/components/product/ProductCard";
 import { useProducts } from "~/lib/queries";
-import { getUniqueBrands } from "~/components/products-page/products-page-utils";
 
 export interface CategoryHighlight {
   title: string;
@@ -31,13 +29,10 @@ export function CategoryLandingPage({
   const { data, isLoading } = useProducts({ category: slug, limit: 24, active: true });
   const products = data?.data ?? [];
 
-  const [brand, setBrand] = useState<string>("");
-  const brands = useMemo(() => getUniqueBrands(products), [products]);
-
-  const visible = useMemo(
-    () => (brand ? products.filter((p) => p.brand === brand) : products),
-    [products, brand],
-  );
+  const total = data?.total ?? 0;
+  // Brands come from the whole category (server facet), not just this page of 24.
+  const brands = data?.brands ?? [];
+  const visible = products;
 
   return (
     <div className="bg-white">
@@ -100,34 +95,20 @@ export function CategoryLandingPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => setBrand("")}
-              className={`h-9 px-3 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
-                brand === ""
-                  ? "bg-black text-white"
-                  : "border border-black/15 text-black/65 hover:border-black hover:text-black"
-              }`}
-            >
-              All Brands
-            </button>
             {brands.map((b) => (
-              <button
+              <Link
                 key={b}
-                onClick={() => setBrand(b)}
-                className={`h-9 px-3 text-[10px] font-bold uppercase tracking-[0.18em] transition-colors ${
-                  brand === b
-                    ? "bg-black text-white"
-                    : "border border-black/15 text-black/65 hover:border-black hover:text-black"
-                }`}
+                to={`/products?category=${slug}&brands=${encodeURIComponent(b)}`}
+                className="h-9 px-3 inline-flex items-center border border-black/15 text-[10px] font-bold uppercase tracking-[0.18em] text-black/65 transition-colors hover:border-black hover:text-black"
               >
                 {b}
-              </button>
+              </Link>
             ))}
             <Link
               to={`/products?category=${slug}`}
               className="ml-1 h-9 px-3 inline-flex items-center text-[10px] font-bold uppercase tracking-[0.18em] text-black/55 hover:text-black"
             >
-              Advanced Filters →
+              Filters →
             </Link>
           </div>
         </div>
@@ -142,17 +123,21 @@ export function CategoryLandingPage({
               <p className="text-sm font-medium text-black/55">
                 No {name.toLowerCase()} match your filter right now.
               </p>
-              <button
-                onClick={() => setBrand("")}
-                className="mt-3 text-[11px] font-bold uppercase tracking-[0.18em] text-black hover:underline"
-              >
-                Clear filter
-              </button>
             </div>
           ) : (
             visible.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)
           )}
         </div>
+        {total > visible.length && (
+          <div className="mt-10 text-center">
+            <Link
+              to={`/products?category=${slug}`}
+              className="inline-flex h-11 items-center bg-black px-6 text-[11px] font-bold uppercase tracking-[0.2em] text-white hover:bg-black/85"
+            >
+              View all {total} products →
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* FAQ */}

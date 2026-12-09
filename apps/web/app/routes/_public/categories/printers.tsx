@@ -7,7 +7,7 @@ export const meta: MetaFunction = () =>
   pageMeta({
     title: "Printers in Kenya — Inkjet, Laser & Multifunction | Blacktoner",
     description:
-      "Buy printers in Kenya. HP, Canon, Epson, Brother — inkjet, laser, and all-in-one multifunction printers for home and office. Genuine stock, same-day Nairobi delivery.",
+      "Buy Epson printers and office printers in Kenya — ink tank, laser and multifunction models, with delivery across Kenya.",
     path: "/printers",
   });
 
@@ -17,7 +17,7 @@ export default function PrintersCategoryRoute() {
       slug="printers"
       name="Printers"
       tagline="Home, Office & Production"
-      intro="Find the right printer for your workflow — compact inkjets for home, laser printers for the office, and multifunction machines that print, scan, copy and fax. Genuine HP, Canon, Epson and Brother stock with manufacturer warranty and same-day Nairobi delivery."
+      intro="Epson ink tank and office printers for home, school and office use, including multifunction models that print, scan and copy."
       highlights={[
         {
           title: "Right Printer, First Time",
