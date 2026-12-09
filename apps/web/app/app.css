@@ -173,21 +173,21 @@ img.rounded-full { corner-shape: round; }
   corner-shape: squircle;
 }
 
-/* Hero dark half: black blended into deep navy with a warm gold glow */
+/* Hero dark half: lighter navy blended with a warm gold glow */
 .hero-dark {
 
   background:
-    radial-gradient(60% 55% at 12% 8%, rgba(250, 200, 0, 0.20), transparent 62%),
-    radial-gradient(55% 60% at 88% 100%, rgba(79, 70, 229, 0.30), transparent 65%),
-    linear-gradient(135deg, #060608 0%, #0d1428 52%, #1d1607 100%);
+    radial-gradient(60% 55% at 10% 6%, rgba(250, 200, 0, 0.32), transparent 62%),
+    radial-gradient(55% 60% at 90% 100%, rgba(129, 140, 248, 0.40), transparent 65%),
+    linear-gradient(135deg, #1b2547 0%, #2c4180 52%, #4b3a14 100%);
 }
 @media (max-width: 1023px) {
   .hero-dark-m {
 
     background:
-      radial-gradient(60% 55% at 12% 8%, rgba(250, 200, 0, 0.20), transparent 62%),
-      radial-gradient(55% 60% at 88% 100%, rgba(79, 70, 229, 0.30), transparent 65%),
-      linear-gradient(135deg, #060608 0%, #0d1428 52%, #1d1607 100%);
+    radial-gradient(60% 55% at 10% 6%, rgba(250, 200, 0, 0.32), transparent 62%),
+    radial-gradient(55% 60% at 90% 100%, rgba(129, 140, 248, 0.40), transparent 65%),
+    linear-gradient(135deg, #1b2547 0%, #2c4180 52%, #4b3a14 100%);
   }
 }
 

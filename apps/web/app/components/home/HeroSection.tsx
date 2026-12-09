@@ -19,7 +19,7 @@ export function HeroSection({
   onNext: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden bg-white lg:min-h-[min(78vh,680px)]">
+    <section className="relative overflow-hidden bg-white lg:min-h-[60vh]">
       {/* Dark half — desktop only. Diagonal seam is centred so the split is a true 50/50. */}
       <div
         className="hero-dark absolute inset-0 hidden lg:block"
@@ -46,7 +46,7 @@ export function HeroSection({
             >
               Shop Smart.
               <br />
-              <span className="text-white/45">Shop Fast.</span>
+              <span className="text-white/65">Shop Fast.</span>
             </h1>
 
             <p className="mt-4 max-w-md text-[10px] font-medium uppercase tracking-[0.14em] text-white/45 sm:text-[11px] sm:tracking-[0.2em]">
@@ -88,7 +88,7 @@ export function HeroSection({
                     }`}
                   >
                     <div className="flex flex-col gap-5">
-                      <div className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-80 lg:max-w-md">
+                      <div className="relative mx-auto aspect-square w-full max-w-64 sm:max-w-72 lg:max-w-80">
                         {/* floor shadow only — the photo sits straight on the white half, no box */}
                         <span aria-hidden className="absolute inset-x-12 bottom-6 h-4 rounded-full bg-black/10 blur-xl" />
                         <img
