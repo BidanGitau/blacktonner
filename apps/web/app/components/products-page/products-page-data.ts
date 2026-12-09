@@ -1,9 +1,10 @@
 export const PRODUCT_CATEGORIES = [
   { label: "All", value: "" },
-  { label: "Laptops", value: "laptops" },
+  { label: "Toners", value: "cartridges" },
+  { label: "Photocopiers", value: "photocopiers" },
   { label: "Printers", value: "printers" },
-  { label: "Cartridges", value: "cartridges" },
-  { label: "Accessories", value: "accessories" },
+  { label: "Spare Parts", value: "spare-parts" },
+  { label: "Office Equipment", value: "office-equipment" },
 ];
 
 export const PRODUCT_SORT_OPTIONS = [

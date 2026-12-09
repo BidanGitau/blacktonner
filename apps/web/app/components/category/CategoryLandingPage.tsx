@@ -28,7 +28,7 @@ export function CategoryLandingPage({
   highlights,
   faqs,
 }: CategoryLandingPageProps) {
-  const { data, isLoading } = useProducts({ category: slug, limit: 48 });
+  const { data, isLoading } = useProducts({ category: slug, limit: 24, active: true });
   const products = data?.data ?? [];
 
   const [brand, setBrand] = useState<string>("");

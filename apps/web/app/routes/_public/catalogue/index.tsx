@@ -28,6 +28,8 @@ export default function CataloguePage() {
   const [exporting, setExporting] = useState(false);
 
   const { data: productsData, isLoading } = useProducts({
+    active: true,
+    limit: 100,
     search: search || undefined,
     category: category || undefined,
   });

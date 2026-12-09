@@ -46,7 +46,7 @@ export function HeroSection({
             </h1>
 
             <p className="mt-4 max-w-md text-[10px] font-medium uppercase tracking-[0.14em] text-white/45 sm:text-[11px] sm:tracking-[0.2em]">
-              Laptops · Printers · Toners · Accessories
+              Toners · Photocopiers · Printers · Spare Parts
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">

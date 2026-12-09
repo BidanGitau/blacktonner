@@ -17,6 +17,10 @@ export class ProductsController {
     @Query('limit') limit?: string,
     @Query('page') page?: string,
     @Query('active') active?: string,
+    @Query('brands') brands?: string,
+    @Query('minPrice') minPrice?: string,
+    @Query('maxPrice') maxPrice?: string,
+    @Query('sort') sort?: string,
   ) {
     return this.productsService.findAll({
       category,
@@ -26,6 +30,10 @@ export class ProductsController {
       limit: limit ? parseInt(limit, 10) : undefined,
       page: page ? parseInt(page, 10) : undefined,
       active: active !== undefined ? active !== 'false' : undefined,
+      brands: brands ? brands.split(',').map((b) => b.trim()).filter(Boolean) : undefined,
+      minPrice: minPrice ? Number(minPrice) : undefined,
+      maxPrice: maxPrice ? Number(maxPrice) : undefined,
+      sort,
     });
   }
 

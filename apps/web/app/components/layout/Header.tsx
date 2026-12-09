@@ -5,10 +5,10 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { label: "Shop All",    to: "/products" },
-  { label: "Laptops",     to: "/products?category=laptops" },
+  { label: "Toners",      to: "/products?category=cartridges" },
+  { label: "Photocopiers", to: "/products?category=photocopiers" },
   { label: "Printers",    to: "/products?category=printers" },
-  { label: "Cartridges",  to: "/products?category=cartridges" },
-  { label: "Accessories", to: "/products?category=accessories" },
+  { label: "Spare Parts", to: "/products?category=spare-parts" },
   { label: "Tips & How-Tos", to: "/blog" },
   { label: "About",       to: "/about" },
 ];

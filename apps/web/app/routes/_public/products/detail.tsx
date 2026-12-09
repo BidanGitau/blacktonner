@@ -33,7 +33,7 @@ export const meta: Route.MetaFunction = ({ data, params }) => {
   if (!product) {
     return pageMeta({
       title: "Product Not Found — Blacktoner",
-      description: "We couldn't find that product. Browse our latest laptops, printers and cartridges.",
+      description: "We couldn't find that product. Browse our toners, photocopiers, printers and spare parts.",
       path: `/products/${params.slug ?? ""}`,
       noindex: true,
     });
@@ -93,11 +93,11 @@ export default function ProductDetailPage() {
   }, [product]);
 
   const { data: categoryProductsData } = useProducts(
-    product ? { category: product.category.slug } : {}
+    product ? { category: product.category.slug, active: true, limit: 12 } : { active: true }
   );
   // Only needed for the "compatible items" strip — skip the full catalogue fetch otherwise.
   const { data: allProductsData } = useProducts(
-    {},
+    { active: true, limit: 500 },
     { enabled: !!product?.relatedSkus?.length },
   );
 

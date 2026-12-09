@@ -4,10 +4,18 @@ import type { Product } from "~/types";
 export function ProductsGrid({
   products,
   isLoading,
+  isFetching = false,
+  page = 1,
+  totalPages = 1,
+  onPageChange,
   onClearAll,
 }: {
   products: Product[];
   isLoading: boolean;
+  isFetching?: boolean;
+  page?: number;
+  totalPages?: number;
+  onPageChange?: (page: number) => void;
   onClearAll: () => void;
 }) {
   if (isLoading) {
@@ -38,10 +46,35 @@ export function ProductsGrid({
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+    <div>
+      <div
+        className={`grid grid-cols-2 gap-4 transition-opacity md:grid-cols-3 xl:grid-cols-4 ${isFetching ? "opacity-60" : ""}`}
+      >
+        {products.map((product, i) => (
+          <ProductCard key={product.id} product={product} index={i} />
+        ))}
+      </div>
+      {totalPages > 1 && onPageChange && (
+        <nav aria-label="Pagination" className="mt-10 flex items-center justify-center gap-3">
+          <button
+            onClick={() => onPageChange(page - 1)}
+            disabled={page <= 1}
+            className="h-10 rounded-xl border border-stone-200 bg-white px-4 text-sm font-medium disabled:opacity-40"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-black/60">
+            Page {page} of {totalPages}
+          </span>
+          <button
+            onClick={() => onPageChange(page + 1)}
+            disabled={page >= totalPages}
+            className="h-10 rounded-xl border border-stone-200 bg-white px-4 text-sm font-medium disabled:opacity-40"
+          >
+            Next
+          </button>
+        </nav>
+      )}
     </div>
   );
 }

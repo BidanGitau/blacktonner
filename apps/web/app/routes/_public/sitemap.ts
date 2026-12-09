@@ -12,10 +12,11 @@ interface SitemapEntry {
 const STATIC_ENTRIES: SitemapEntry[] = [
   { loc: "/",            changefreq: "daily",   priority: 1.0 },
   { loc: "/products",    changefreq: "daily",   priority: 0.9 },
-  { loc: "/laptops",     changefreq: "daily",   priority: 0.9 },
   { loc: "/printers",    changefreq: "daily",   priority: 0.9 },
   { loc: "/cartridges",  changefreq: "daily",   priority: 0.9 },
-  { loc: "/accessories", changefreq: "weekly",  priority: 0.8 },
+  { loc: "/photocopiers", changefreq: "weekly", priority: 0.9 },
+  { loc: "/spare-parts", changefreq: "weekly",  priority: 0.8 },
+  { loc: "/office-equipment", changefreq: "monthly", priority: 0.6 },
   { loc: "/catalogue",   changefreq: "monthly", priority: 0.6 },
   { loc: "/blog",        changefreq: "weekly",  priority: 0.7 },
   { loc: "/about",       changefreq: "monthly", priority: 0.5 },
@@ -61,7 +62,7 @@ export async function loader() {
   const entries: SitemapEntry[] = [...STATIC_ENTRIES];
 
   for (const category of categoriesRes ?? []) {
-    if (["laptops", "printers", "cartridges", "accessories"].includes(category.slug)) continue;
+    if (["printers", "cartridges", "photocopiers", "spare-parts", "office-equipment"].includes(category.slug)) continue;
     entries.push({
       loc: `/products?category=${encodeURIComponent(category.slug)}`,
       changefreq: "weekly",

@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
 import type { Product } from "~/types";
 
@@ -16,19 +16,24 @@ interface ProductParams {
   limit?: number;
   page?: number;
   active?: boolean;
+  brands?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sort?: string;
 }
 
-export type ProductList = { data: Product[]; total: number; page: number; limit: number; totalPages: number };
+export type ProductList = { data: Product[]; total: number; page: number; limit: number; totalPages: number; brands?: string[] };
 
 export function useProducts(
   params: ProductParams = {},
-  options: { initialData?: ProductList; enabled?: boolean } = {},
+  options: { initialData?: ProductList; enabled?: boolean; keepPrevious?: boolean } = {},
 ) {
   return useQuery({
     queryKey: productKeys.list(params),
     queryFn: () => api.get<ProductList>("/products", { params }).then((r) => r.data),
     initialData: options.initialData,
     enabled: options.enabled ?? true,
+    placeholderData: options.keepPrevious ? keepPreviousData : undefined,
   });
 }
 

@@ -1,12 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Banknote,
-  Cable,
+  Copy,
   Droplets,
   Headphones,
-  Laptop,
   Printer,
   ShieldCheck,
+  Wrench,
   Truck,
 } from "lucide-react";
 
@@ -19,10 +19,10 @@ export const CATEGORIES: Array<{
   to: string;
   light: string;
 }> = [
-  { name: "Laptops", slug: "laptops", icon: Laptop, desc: "Business, gaming & student laptops", from: "from-blue-600", to: "to-blue-400", light: "bg-blue-50 text-blue-600" },
-  { name: "Printers", slug: "printers", icon: Printer, desc: "Inkjet, laser & multifunction", from: "from-violet-600", to: "to-violet-400", light: "bg-violet-50 text-violet-600" },
-  { name: "Cartridges", slug: "cartridges", icon: Droplets, desc: "OEM & compatible ink & toner", from: "from-cyan-600", to: "to-cyan-400", light: "bg-cyan-50 text-cyan-600" },
-  { name: "Accessories", slug: "accessories", icon: Cable, desc: "Cables, bags, stands & more", from: "from-amber-500", to: "to-yellow-400", light: "bg-amber-50 text-amber-600" },
+  { name: "Toners", slug: "cartridges", icon: Droplets, desc: "HP, Kyocera, Ricoh & Konica Minolta", from: "from-cyan-600", to: "to-cyan-400", light: "bg-cyan-50 text-cyan-600" },
+  { name: "Photocopiers", slug: "photocopiers", icon: Copy, desc: "Kyocera, Ricoh & Konica Minolta", from: "from-blue-600", to: "to-blue-400", light: "bg-blue-50 text-blue-600" },
+  { name: "Printers", slug: "printers", icon: Printer, desc: "Epson ink tank & office printers", from: "from-violet-600", to: "to-violet-400", light: "bg-violet-50 text-violet-600" },
+  { name: "Spare Parts", slug: "spare-parts", icon: Wrench, desc: "Rollers, drums, fusers & more", from: "from-amber-500", to: "to-yellow-400", light: "bg-amber-50 text-amber-600" },
 ];
 
 export const TRUST: Array<{

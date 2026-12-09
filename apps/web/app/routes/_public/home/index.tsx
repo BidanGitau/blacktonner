@@ -13,16 +13,16 @@ import { organizationLd, pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
   pageMeta({
-    title: "Blacktoner — Laptops, Printers & Cartridges in Kenya",
+    title: "Blacktoner — Toners, Photocopiers, Printers & Spare Parts in Kenya",
     description:
-      "Your one-stop tech shop — laptops, printers, toners, and accessories at the best prices in Kenya. Genuine stock, same-day Nairobi delivery, pay on delivery.",
+      "Toners, photocopiers, printers and copier spare parts — HP, Kyocera, Ricoh, Konica Minolta and Epson at the best prices in Kenya. Delivery across Kenya.",
     path: "/",
     extra: organizationLd(),
   });
 
-const HOT = { badge: "Hot Deal", limit: 3 };
-const BEST = { badge: "Best Seller", limit: 3 };
-const FEATURED = { featured: true, limit: 8 };
+const HOT = { badge: "Hot Deal", limit: 3, active: true };
+const BEST = { badge: "Best Seller", limit: 3, active: true };
+const FEATURED = { featured: true, limit: 8, active: true };
 
 async function fetchList(params: Record<string, string | number | boolean>) {
   try {

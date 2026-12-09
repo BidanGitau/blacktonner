@@ -51,8 +51,12 @@ export class ProductsService {
     limit?: number;
     page?: number;
     active?: boolean;
+    brands?: string[];
+    minPrice?: number;
+    maxPrice?: number;
+    sort?: string;
   } = {}) {
-    const { category, featured, search, badge, limit = 50, page = 1, active } = params;
+    const { category, featured, search, badge, limit = 50, page = 1, active, brands, minPrice, maxPrice, sort } = params;
 
     const where: any = {};
     if (active !== undefined) where.active = active;
@@ -67,15 +71,34 @@ export class ProductsService {
       ];
     }
 
-    const [products, total] = await Promise.all([
+    // Brand facet reflects every other filter except brand/price, so the
+    // sidebar keeps showing the full set of options for the current view.
+    const facetWhere = { ...where };
+    if (brands?.length) where.brand = { in: brands };
+    if (minPrice !== undefined || maxPrice !== undefined) {
+      where.price = {
+        ...(minPrice !== undefined && !Number.isNaN(minPrice) ? { gte: minPrice } : {}),
+        ...(maxPrice !== undefined && !Number.isNaN(maxPrice) ? { lte: maxPrice } : {}),
+      };
+    }
+
+    const orderBy: any =
+      sort === 'price-asc' ? [{ price: 'asc' }, { id: 'asc' }]
+      : sort === 'price-desc' ? [{ price: 'desc' }, { id: 'asc' }]
+      : sort === 'name' ? [{ name: 'asc' }, { id: 'asc' }]
+      : sort === 'newest' ? [{ createdAt: 'desc' }, { id: 'asc' }]
+      : [{ featured: 'desc' }, { createdAt: 'desc' }, { id: 'asc' }];
+
+    const [products, total, brandRows] = await Promise.all([
       this.prisma.product.findMany({
         where,
         select: PRODUCT_SELECT,
-        orderBy: [{ featured: 'desc' }, { createdAt: 'desc' }],
+        orderBy,
         skip: (page - 1) * limit,
         take: limit,
       }),
       this.prisma.product.count({ where }),
+      this.prisma.product.groupBy({ by: ['brand'], where: facetWhere, orderBy: { brand: 'asc' } }),
     ]);
 
     return {
@@ -84,6 +107,7 @@ export class ProductsService {
       page,
       limit,
       totalPages: Math.ceil(total / limit),
+      brands: brandRows.map((b) => b.brand),
     };
   }
 

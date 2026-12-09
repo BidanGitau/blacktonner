@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router";
 import type { MetaFunction } from "react-router";
 import { ProductsFiltersSidebar } from "~/components/products-page/ProductsFiltersSidebar";
@@ -8,20 +8,18 @@ import {
   PRODUCT_CATEGORIES,
 } from "~/components/products-page/products-page-data";
 import { ProductsToolbar } from "~/components/products-page/ProductsToolbar";
-import {
-  filterAndSortProducts,
-  getUniqueBrands,
-} from "~/components/products-page/products-page-utils";
 import { useProducts } from "~/lib/queries";
 import { pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
   pageMeta({
-    title: "All Products — Laptops, Printers, Toner & Accessories | Blacktoner",
+    title: "All Products — Toners, Photocopiers, Printers & Spare Parts | Blacktoner",
     description:
-      "Browse the full Blacktoner catalogue — laptops, printers, toner cartridges and accessories from HP, Dell, Lenovo, Canon, Epson and more. Same-day delivery in Nairobi.",
+      "Browse the full catalogue — HP, Kyocera, Ricoh and Konica Minolta toners, photocopiers, Epson printers, copier spare parts and office equipment. Delivery across Kenya.",
     path: "/products",
   });
+
+const PAGE_SIZE = 24;
 
 export default function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -46,14 +44,30 @@ export default function ProductsPage() {
     else setMaxPrice(200000);
   }, [searchParams]);
 
-  const { data: productsData, isLoading } = useProducts({ limit: 100 });
-  const allProducts = productsData?.data ?? [];
-
-  const brands = useMemo(() => getUniqueBrands(allProducts), [allProducts]);
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const { data: productsData, isLoading, isFetching } = useProducts(
+    {
+      active: true,
+      limit: PAGE_SIZE,
+      page,
+      category: category || undefined,
+      search: search || undefined,
+      brands: selectedBrands.length ? selectedBrands.join(",") : undefined,
+      minPrice: minPrice > 0 ? minPrice : undefined,
+      maxPrice: maxPrice < 200000 ? maxPrice : undefined,
+      sort,
+    },
+    { keepPrevious: true },
+  );
+  const pageProducts = productsData?.data ?? [];
+  const total = productsData?.total ?? 0;
+  const totalPages = productsData?.totalPages ?? 1;
+  const brands = productsData?.brands ?? [];
 
   function setParam(key: string, value: string) {
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value); else next.delete(key);
+    if (key !== "page") next.delete("page");
     setSearchParams(next);
   }
 
@@ -78,35 +92,6 @@ export default function ProductsPage() {
     setSearchParams(nextParams);
   }
 
-  const filtered = useMemo(() => {
-    let result = allProducts;
-    if (category) result = result.filter((p) => p.category.slug === category);
-    if (search) {
-      const q = search.toLowerCase();
-      result = result.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.brand.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q),
-      );
-    }
-    if (selectedBrands.length > 0) {
-      result = result.filter((p) => selectedBrands.includes(p.brand));
-    }
-    result = result.filter((p) => p.price >= minPrice && p.price <= maxPrice);
-    result = [...result].sort((a, b) => {
-      switch (sort) {
-        case "price-asc": return a.price - b.price;
-        case "price-desc": return b.price - a.price;
-        case "name": return a.name.localeCompare(b.name);
-        case "newest": return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-        default: return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-      }
-    });
-    return result;
-  }, [allProducts, category, search, selectedBrands, minPrice, maxPrice, sort]);
-
   const hasActiveFilters = selectedBrands.length > 0 || minPrice > 0 || maxPrice < 200000;
   const activeLabel =
     PRODUCT_CATEGORIES.find((categoryOption) => categoryOption.value === category)
@@ -116,7 +101,7 @@ export default function ProductsPage() {
     <div className="min-h-screen bg-slate-50">
       <ProductsPageHeader
         title={activeLabel}
-        countLabel={isLoading ? "Loading…" : `${filtered.length} products found`}
+        countLabel={isLoading ? "Loading…" : `${total} products found`}
       />
 
       <div className="container mx-auto px-4 lg:px-6 py-6 flex gap-6">
@@ -179,8 +164,15 @@ export default function ProductsPage() {
             }}
           />
           <ProductsGrid
-            products={filtered}
+            products={pageProducts}
             isLoading={isLoading}
+            isFetching={isFetching}
+            page={page}
+            totalPages={totalPages}
+            onPageChange={(n) => {
+              setParam("page", n > 1 ? String(n) : "");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
             onClearAll={() => {
               setParam("category", "");
               clearFilters();
