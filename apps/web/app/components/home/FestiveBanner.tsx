@@ -30,11 +30,11 @@ function remaining(target: number, now: number) {
 
 function Unit({ value, label }: { value: number; label: string }) {
   return (
-    <div className="flex min-w-11 flex-col items-center rounded-xl border border-black/10 bg-white/70 px-2 py-1.5 shadow-sm backdrop-blur-md">
-      <span className="font-mono text-base font-black tabular-nums leading-none text-black sm:text-lg">
+    <div className="flex min-w-11 flex-col items-center rounded-xl border border-white/15 bg-white/10 px-2 py-1.5 backdrop-blur-md">
+      <span className="font-mono text-base font-black tabular-nums leading-none text-white sm:text-lg">
         {String(value).padStart(2, "0")}
       </span>
-      <span className="mt-1 text-[8px] font-bold uppercase tracking-[0.18em] text-black/45">{label}</span>
+      <span className="mt-1 text-[8px] font-bold uppercase tracking-[0.18em] text-white/50">{label}</span>
     </div>
   );
 }
@@ -57,23 +57,23 @@ function FestiveBannerImpl() {
     <div className="mb-5" style={{ animation: "fade-up 0.5s ease forwards" }}>
       <Link
         to={CELEBRATION.to}
-        className="festive-pill group relative inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-full border border-brand/70 bg-white/70 py-1.5 pl-2 pr-4 shadow-sm backdrop-blur-md transition-colors hover:border-brand"
+        className="festive-pill group relative inline-flex max-w-full items-center gap-2.5 overflow-hidden rounded-full border border-brand/40 bg-white/10 py-1.5 pl-2 pr-4 backdrop-blur-md transition-colors hover:border-brand"
       >
         <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-black">
           <Gift className="h-4 w-4" strokeWidth={2.2} />
-          <Sparkles className="festive-twinkle absolute -right-1 -top-1 h-3 w-3 text-amber-500" />
+          <Sparkles className="festive-twinkle absolute -right-1 -top-1 h-3 w-3 text-white" />
         </span>
         <span className="min-w-0">
           <span className="festive-text block truncate text-[11px] font-black uppercase tracking-[0.18em] sm:text-xs">
             {CELEBRATION.label}
           </span>
-          <span className="block truncate text-[10px] font-medium text-black/55">{CELEBRATION.tagline}</span>
+          <span className="block truncate text-[10px] font-medium text-white/55">{CELEBRATION.tagline}</span>
         </span>
       </Link>
 
       {t && next && (
         <div className="mt-3 flex items-center gap-2" aria-label={`${next.name} countdown`}>
-          <span className="mr-1 text-[9px] font-bold uppercase tracking-[0.2em] text-black/45">{next.name} in</span>
+          <span className="mr-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/45">{next.name} in</span>
           <Unit value={t.d} label="days" />
           <Unit value={t.h} label="hrs" />
           <Unit value={t.m} label="min" />
