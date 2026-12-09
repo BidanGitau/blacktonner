@@ -1,6 +1,7 @@
+import { memo } from "react";
 import { TRUST } from "~/components/home/home-data";
 
-export function HomeTrustSection() {
+function HomeTrustSectionImpl() {
   return (
     <section className="container mx-auto px-4 py-10 sm:py-12 lg:px-6">
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 md:grid-cols-4">
@@ -31,3 +32,5 @@ export function HomeTrustSection() {
     </section>
   );
 }
+
+export const HomeTrustSection = memo(HomeTrustSectionImpl);

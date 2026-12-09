@@ -1,9 +1,10 @@
+import { memo } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
 import { CATEGORIES } from "~/components/home/home-data";
 
-export function HomeCategoriesSection() {
+function HomeCategoriesSectionImpl() {
   return (
     <section className="container mx-auto px-4 pb-10 pt-12 sm:pt-16 lg:px-6">
       <div className="mb-8 flex items-end justify-between sm:mb-10">
@@ -63,3 +64,5 @@ export function HomeCategoriesSection() {
     </section>
   );
 }
+
+export const HomeCategoriesSection = memo(HomeCategoriesSectionImpl);

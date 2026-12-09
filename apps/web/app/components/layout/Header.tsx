@@ -67,7 +67,7 @@ export function Header() {
 
           {/* Logo (left on desktop, centered on mobile) */}
           <Link to="/" className="absolute left-1/2 -translate-x-1/2 shrink-0 flex items-center md:static md:mr-10 md:translate-x-0">
-            <img src="/logo.png" alt="Blacktoner" className="h-10 w-10" />
+            <img src="/logo-sm.webp" width={40} height={40} decoding="async" alt="Blacktoner" className="h-10 w-10" />
           </Link>
 
           {/* Nav links (desktop) */}

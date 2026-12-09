@@ -13,7 +13,7 @@ export function ProductStickyBar({
     <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-stone-200 bg-white px-4 py-3">
       <div className="container mx-auto flex items-center gap-4">
         <div className="hidden min-w-0 flex-1 items-center gap-3 sm:flex">
-          <img
+          <img loading="lazy" decoding="async"
             src={product.images[0]}
             alt=""
             className="h-10 w-10 shrink-0 bg-stone-100 object-contain p-1"

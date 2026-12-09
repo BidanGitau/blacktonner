@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router";
 import { ArrowRight, FileText } from "lucide-react";
 
@@ -8,7 +9,7 @@ const SAMPLE = [
   { name: "Logitech MK270 Combo", sku: "LOGI-MK270",  qty: 3, price: "8,550" },
 ];
 
-export function HomeCatalogueCTA() {
+function HomeCatalogueCTAImpl() {
   return (
     <section className="bg-white px-4 py-12 sm:py-16 lg:py-24">
       <div className="container mx-auto lg:px-2">
@@ -72,7 +73,7 @@ export function HomeCatalogueCTA() {
               {/* Document header */}
               <div className="flex items-start justify-between gap-3 border-b border-stone-200 px-4 pb-4 pt-5 sm:px-7 sm:pb-5 sm:pt-7">
                 <div className="flex items-center gap-3">
-                  <img src="/logo.png" alt="Blacktoner" className="h-9 w-9" />
+                  <img src="/logo-sm.webp" width={40} height={40} decoding="async" alt="Blacktoner" className="h-9 w-9" />
                   <div>
                     <p
                       className="text-sm font-black uppercase leading-none tracking-tight text-black"
@@ -160,3 +161,5 @@ export function HomeCatalogueCTA() {
     </section>
   );
 }
+
+export const HomeCatalogueCTA = memo(HomeCatalogueCTAImpl);

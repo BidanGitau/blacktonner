@@ -1,10 +1,11 @@
+import { memo } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
 import { ProductCard } from "~/components/product/ProductCard";
 import type { Product } from "~/types";
 
-export function HomeFeaturedSection({ featured }: { featured: Product[] }) {
+function HomeFeaturedSectionImpl({ featured }: { featured: Product[] }) {
   return (
     <section className="border-y border-stone-200 bg-stone-50 px-4 py-12 sm:py-16">
       <div className="container mx-auto lg:px-2">
@@ -40,3 +41,5 @@ export function HomeFeaturedSection({ featured }: { featured: Product[] }) {
     </section>
   );
 }
+
+export const HomeFeaturedSection = memo(HomeFeaturedSectionImpl);

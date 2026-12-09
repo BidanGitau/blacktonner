@@ -1,6 +1,7 @@
+import { memo } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 
-export function AnnouncementBar() {
+function AnnouncementBarImpl() {
   return (
     <div className="bg-brand text-brand-foreground">
       <div className="container mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 px-3 py-2 text-[9px] font-bold uppercase tracking-[0.12em] sm:gap-x-6 sm:px-4 sm:text-[10px] sm:tracking-[0.2em] lg:px-6">
@@ -33,3 +34,5 @@ export function AnnouncementBar() {
     </div>
   );
 }
+
+export const AnnouncementBar = memo(AnnouncementBarImpl);

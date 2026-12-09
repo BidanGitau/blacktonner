@@ -106,7 +106,7 @@ export default function BlogListPage() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
                   {post.coverImage ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={post.coverImage}
                       alt={post.title}
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

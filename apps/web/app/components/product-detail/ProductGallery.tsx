@@ -24,7 +24,7 @@ export function ProductGallery({
                 activeImage === index ? "opacity-100 ring-1 ring-black" : "opacity-60 hover:opacity-100"
               }`}
             >
-              <img src={img} alt="" className="h-full w-full object-contain p-2" />
+              <img loading="lazy" decoding="async" src={img} alt="" className="h-full w-full object-contain p-2" />
             </button>
           ))}
         </div>
@@ -48,7 +48,7 @@ export function ProductGallery({
                   activeImage === index ? "opacity-100 ring-1 ring-black" : "opacity-60"
                 }`}
               >
-                <img src={img} alt="" className="h-full w-full object-contain p-1.5" />
+                <img loading="lazy" decoding="async" src={img} alt="" className="h-full w-full object-contain p-1.5" />
               </button>
             ))}
           </div>
@@ -88,7 +88,7 @@ function ZoomImage({
       className="group relative aspect-square cursor-zoom-in overflow-hidden bg-stone-100"
       style={{ ["--zx" as any]: "50%", ["--zy" as any]: "50%" }}
     >
-      <img
+      <img fetchPriority="high" decoding="async"
         src={src}
         alt={alt}
         draggable={false}

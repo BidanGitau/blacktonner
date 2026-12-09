@@ -161,6 +161,27 @@ Paste:
 server {
     server_name shop.makazicloud.com;
 
+    # Compression + caching (big win on slow connections)
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 512;
+    gzip_vary on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # Fingerprinted build assets never change
+    location /assets/ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # Static images in /public
+    location ~* \.(png|webp|jpg|jpeg|svg|ico)$ {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        add_header Cache-Control "public, max-age=2592000";
+    }
+
     location /api/ {
         proxy_pass http://127.0.0.1:3001/api/;
         proxy_http_version 1.1;

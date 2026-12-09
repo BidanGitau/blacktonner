@@ -265,7 +265,7 @@ export default function CheckoutPage() {
               <ul className="max-h-72 divide-y divide-stone-100 overflow-y-auto">
                 {items.map(({ product, quantity }) => (
                   <li key={product.id} className="flex gap-3 p-4">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={product.images[0]}
                       alt=""
                       className="h-12 w-12 shrink-0 border border-stone-200 bg-stone-50 object-contain p-1"

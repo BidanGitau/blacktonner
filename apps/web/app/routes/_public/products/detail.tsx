@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
-import { useParams } from "react-router";
+import { useLoaderData, useParams } from "react-router";
 import { ProductBreadcrumb } from "~/components/product-detail/ProductBreadcrumb";
 import { ProductDetailLoading } from "~/components/product-detail/ProductDetailLoading";
 import { ProductDetailNotFound } from "~/components/product-detail/ProductDetailNotFound";
@@ -52,7 +52,8 @@ export const meta: Route.MetaFunction = ({ data, params }) => {
 
 export default function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { data: product, isLoading, isError } = useProduct(slug ?? "");
+  const loaderData = useLoaderData<typeof loader>();
+  const { data: product, isLoading, isError } = useProduct(slug ?? "", loaderData?.product);
 
   const [activeImage, setActiveImage] = useState(0);
   const [qty, setQty] = useState(1);
@@ -78,7 +79,11 @@ export default function ProductDetailPage() {
   const { data: categoryProductsData } = useProducts(
     product ? { category: product.category.slug } : {}
   );
-  const { data: allProductsData } = useProducts({});
+  // Only needed for the "compatible items" strip — skip the full catalogue fetch otherwise.
+  const { data: allProductsData } = useProducts(
+    {},
+    { enabled: !!product?.relatedSkus?.length },
+  );
 
   const categoryProducts = categoryProductsData?.data ?? [];
   const allProducts = allProductsData?.data ?? [];

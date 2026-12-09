@@ -165,7 +165,7 @@ export default function AdminLayout() {
       {/* Fixed sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-stone-200 bg-white lg:flex">
         <div className="flex h-16 items-center gap-3 border-b border-stone-200 px-6">
-          <img src="/logo.png" alt="Blacktoner" className="h-8 w-8" />
+          <img src="/logo-sm.webp" width={32} height={32} alt="Blacktoner" className="h-8 w-8" />
           <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-black">
             Black<span className="text-black/40">toner</span>
           </span>
@@ -239,7 +239,7 @@ export default function AdminLayout() {
           >
             {mobileMenuOpen ? <X className="h-5 w-5" strokeWidth={1.7} /> : <Menu className="h-5 w-5" strokeWidth={1.7} />}
           </button>
-          <img src="/logo.png" alt="Blacktoner" className="h-7 w-7" />
+          <img src="/logo-sm.webp" width={28} height={28} alt="Blacktoner" className="h-7 w-7" />
           <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-black">Admin</span>
         </div>
         <button

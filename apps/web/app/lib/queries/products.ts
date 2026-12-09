@@ -18,18 +18,26 @@ interface ProductParams {
   active?: boolean;
 }
 
-export function useProducts(params: ProductParams = {}) {
+export type ProductList = { data: Product[]; total: number; page: number; limit: number; totalPages: number };
+
+export function useProducts(
+  params: ProductParams = {},
+  options: { initialData?: ProductList; enabled?: boolean } = {},
+) {
   return useQuery({
     queryKey: productKeys.list(params),
-    queryFn: () => api.get<{ data: Product[]; total: number; page: number; limit: number; totalPages: number }>("/products", { params }).then((r) => r.data),
+    queryFn: () => api.get<ProductList>("/products", { params }).then((r) => r.data),
+    initialData: options.initialData,
+    enabled: options.enabled ?? true,
   });
 }
 
-export function useProduct(slugOrId: string) {
+export function useProduct(slugOrId: string, initialData?: Product | null) {
   return useQuery({
     queryKey: productKeys.detail(slugOrId),
     queryFn: () => api.get<Product>(`/products/${slugOrId}`).then((r) => r.data),
     enabled: !!slugOrId,
+    initialData: initialData ?? undefined,
   });
 }
 

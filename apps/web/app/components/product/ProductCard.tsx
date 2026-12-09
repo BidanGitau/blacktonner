@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Link } from "react-router";
 import { Heart, CheckCircle } from "lucide-react";
 import { useCartStore } from "~/store/cart";
@@ -15,7 +15,7 @@ function calcDiscount(price: number, originalPrice: number | null): number | nul
   return Math.round((1 - price / originalPrice) * 100);
 }
 
-export function ProductCard({ product, index = 0 }: Props) {
+export const ProductCard = memo(function ProductCard({ product, index = 0 }: Props) {
   const discount = calcDiscount(product.price, product.originalPrice ?? null);
   const [added, setAdded] = useState(false);
   const toggle = useWishlistStore((s) => s.toggle);
@@ -51,12 +51,16 @@ export function ProductCard({ product, index = 0 }: Props) {
         <img
           src={product.images[0]}
           alt={product.name}
+          loading={index < 4 ? "eager" : "lazy"}
+          decoding="async"
           className="absolute inset-0 w-full h-full object-contain p-6 transition-opacity duration-500 group-hover:opacity-0"
         />
         <img
           src={secondImage}
           alt=""
           aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-contain p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
 
@@ -137,4 +141,4 @@ export function ProductCard({ product, index = 0 }: Props) {
       </div>
     </Link>
   );
-}
+});

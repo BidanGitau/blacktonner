@@ -95,7 +95,7 @@ export default function CartPage() {
                         to={`/products/${product.slug}`}
                         className="block h-20 w-20 shrink-0 border border-stone-200 bg-stone-50 p-2 sm:h-24 sm:w-24"
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={product.images[0]}
                           alt={product.name}
                           className="h-full w-full object-contain"

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import type { MetaFunction } from "react-router";
+import { useLoaderData, type MetaFunction } from "react-router";
 import { AnnouncementBar } from "~/components/home/AnnouncementBar";
 import { HomeCatalogueCTA } from "~/components/home/HomeCatalogueCTA";
 import { HomeCategoriesSection } from "~/components/home/HomeCategoriesSection";
@@ -7,7 +7,8 @@ import { HomeFeaturedSection } from "~/components/home/HomeFeaturedSection";
 import { HeroSection } from "~/components/home/HeroSection";
 import { HomeTrustSection } from "~/components/home/HomeTrustSection";
 import { CATEGORIES } from "~/components/home/home-data";
-import { useProducts } from "~/lib/queries";
+import { useProducts, type ProductList } from "~/lib/queries/products";
+import { serverFetch } from "~/lib/server-api";
 import { pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
@@ -18,13 +19,39 @@ export const meta: MetaFunction = () =>
     path: "/",
   });
 
+const HOT = { badge: "Hot Deal", limit: 3 };
+const BEST = { badge: "Best Seller", limit: 3 };
+const FEATURED = { featured: true, limit: 8 };
+
+async function fetchList(params: Record<string, string | number | boolean>) {
+  try {
+    return await serverFetch<ProductList>("/products", {
+      searchParams: Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])),
+    });
+  } catch {
+    return undefined;
+  }
+}
+
+// Render products on the server so slow clients get real content in the first
+// HTML response instead of waiting for JS -> API -> render.
+export async function loader() {
+  const [hot, best, featured] = await Promise.all([fetchList(HOT), fetchList(BEST), fetchList(FEATURED)]);
+  return { hot, best, featured };
+}
+
+export function headers() {
+  return { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300" };
+}
+
 export default function Home() {
+  const initial = useLoaderData<typeof loader>();
   const [slide, setSlide] = useState(0);
   const [catIndex, setCatIndex] = useState(0);
 
-  const { data: hotDealsData }    = useProducts({ badge: "Hot Deal",    limit: 3 });
-  const { data: bestSellersData } = useProducts({ badge: "Best Seller", limit: 3 });
-  const { data: featuredData }    = useProducts({ featured: true,       limit: 8 });
+  const { data: hotDealsData }    = useProducts(HOT, { initialData: initial.hot });
+  const { data: bestSellersData } = useProducts(BEST, { initialData: initial.best });
+  const { data: featuredData }    = useProducts(FEATURED, { initialData: initial.featured });
 
   const hotDeals = hotDealsData?.data ?? [];
   const bestSellers = bestSellersData?.data ?? [];

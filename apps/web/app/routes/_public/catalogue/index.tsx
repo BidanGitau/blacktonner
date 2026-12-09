@@ -165,7 +165,7 @@ export default function CataloguePage() {
                         </span>
                       )}
                       <div className="flex aspect-square items-center justify-center bg-stone-50 p-4">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={product.images[0]}
                           alt={product.name}
                           className="h-full w-full object-contain"
@@ -245,7 +245,7 @@ export default function CataloguePage() {
                   <ul className="divide-y divide-stone-100">
                     {items.map((item) => (
                       <li key={item.product.id} className="flex gap-3 p-4">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.product.images[0]}
                           alt=""
                           className="h-12 w-12 shrink-0 border border-stone-200 bg-stone-50 object-contain p-1"
