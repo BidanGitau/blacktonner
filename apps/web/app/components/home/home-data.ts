@@ -2,6 +2,9 @@ import type { LucideIcon } from "lucide-react";
 import {
   Banknote,
   Copy,
+  Cpu,
+  Laptop,
+  Monitor,
   Droplets,
   Headphones,
   Printer,
@@ -19,6 +22,9 @@ export const CATEGORIES: Array<{
   to: string;
   light: string;
 }> = [
+  { name: "Laptops", slug: "laptops", icon: Laptop, desc: "Dell, HP & Lenovo business laptops", from: "from-blue-600", to: "to-blue-400", light: "bg-blue-50 text-blue-600" },
+  { name: "Desktops", slug: "desktops", icon: Cpu, desc: "Complete sets & CPU-only deals", from: "from-slate-700", to: "to-slate-500", light: "bg-slate-100 text-slate-700" },
+  { name: "Monitors", slug: "monitors", icon: Monitor, desc: "17\" to 27\" Dell, HP & more", from: "from-emerald-600", to: "to-emerald-400", light: "bg-emerald-50 text-emerald-600" },
   { name: "Toners", slug: "cartridges", icon: Droplets, desc: "HP, Kyocera, Ricoh & Konica Minolta", from: "from-cyan-600", to: "to-cyan-400", light: "bg-cyan-50 text-cyan-600" },
   { name: "Photocopiers", slug: "photocopiers", icon: Copy, desc: "Kyocera, Ricoh & Konica Minolta", from: "from-blue-600", to: "to-blue-400", light: "bg-blue-50 text-blue-600" },
   { name: "Printers", slug: "printers", icon: Printer, desc: "Epson ink tank & office printers", from: "from-violet-600", to: "to-violet-400", light: "bg-violet-50 text-violet-600" },

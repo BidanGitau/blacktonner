@@ -23,6 +23,9 @@ const COLUMNS = [
     title: "Shop",
     links: [
       { label: "All Products", to: "/products" },
+      { label: "Laptops",      to: "/products?category=laptops" },
+      { label: "Desktops",     to: "/products?category=desktops" },
+      { label: "Monitors",     to: "/products?category=monitors" },
       { label: "Toners",       to: "/products?category=cartridges" },
       { label: "Photocopiers", to: "/products?category=photocopiers" },
       { label: "Printers",     to: "/products?category=printers" },
@@ -59,7 +62,7 @@ export function Footer() {
             Black<span className="text-white/60">toner</span>
           </Link>
           <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/55">
-            Toners, photocopiers, printers & spare parts — built in Nairobi, delivered nationwide.
+            Computers, toners, photocopiers, printers & spare parts — built in Nairobi, delivered nationwide.
           </p>
           <div className="mt-5 flex items-center gap-3">
             {SOCIALS.map(({ label, to, path }) => (

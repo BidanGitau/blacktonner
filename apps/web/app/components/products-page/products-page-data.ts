@@ -1,5 +1,8 @@
 export const PRODUCT_CATEGORIES = [
   { label: "All", value: "" },
+  { label: "Laptops", value: "laptops" },
+  { label: "Desktops", value: "desktops" },
+  { label: "Monitors", value: "monitors" },
   { label: "Toners", value: "cartridges" },
   { label: "Photocopiers", value: "photocopiers" },
   { label: "Printers", value: "printers" },

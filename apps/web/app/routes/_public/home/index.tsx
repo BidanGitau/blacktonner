@@ -13,9 +13,9 @@ import { organizationLd, pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
   pageMeta({
-    title: "Blacktoner — Toners, Photocopiers, Printers & Spare Parts in Kenya",
+    title: "Blacktoner — Computers, Toners, Photocopiers & Printers in Kenya",
     description:
-      "Toners, photocopiers, printers and copier spare parts — HP, Kyocera, Ricoh, Konica Minolta and Epson at the best prices in Kenya. Delivery across Kenya.",
+      "Laptops, desktops, monitors, toners, photocopiers, printers and copier spare parts — HP, Kyocera, Ricoh, Konica Minolta and Epson at the best prices in Kenya. Delivery across Kenya.",
     path: "/",
     extra: organizationLd(),
   });

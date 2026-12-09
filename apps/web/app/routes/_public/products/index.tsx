@@ -13,7 +13,7 @@ import { pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
   pageMeta({
-    title: "All Products — Toners, Photocopiers, Printers & Spare Parts | Blacktoner",
+    title: "All Products — Computers, Toners, Photocopiers & Printers | Blacktoner",
     description:
       "Browse the full catalogue — HP, Kyocera, Ricoh and Konica Minolta toners, photocopiers, Epson printers, copier spare parts and office equipment. Delivery across Kenya.",
     path: "/products",

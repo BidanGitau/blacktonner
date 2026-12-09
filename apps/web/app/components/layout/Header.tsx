@@ -5,11 +5,13 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { label: "Shop All",    to: "/products" },
+  { label: "Laptops",     to: "/products?category=laptops" },
+  { label: "Desktops",    to: "/products?category=desktops" },
+  { label: "Monitors",    to: "/products?category=monitors" },
   { label: "Toners",      to: "/products?category=cartridges" },
   { label: "Photocopiers", to: "/products?category=photocopiers" },
   { label: "Printers",    to: "/products?category=printers" },
   { label: "Spare Parts", to: "/products?category=spare-parts" },
-  { label: "Tips & How-Tos", to: "/blog" },
   { label: "About",       to: "/about" },
 ];
 
@@ -60,25 +62,25 @@ export function Header() {
           <button
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="md:hidden flex h-9 w-9 items-center justify-center text-black -ml-2"
+            className="lg:hidden flex h-9 w-9 items-center justify-center text-black -ml-2"
           >
             {mobileOpen ? <X className="h-5 w-5" strokeWidth={1.6} /> : <Menu className="h-5 w-5" strokeWidth={1.6} />}
           </button>
 
           {/* Logo (left on desktop, centered on mobile) */}
-          <Link to="/" className="absolute left-1/2 -translate-x-1/2 shrink-0 flex items-center md:static md:mr-10 md:translate-x-0">
+          <Link to="/" className="absolute left-1/2 -translate-x-1/2 shrink-0 flex items-center lg:static lg:mr-6 lg:translate-x-0">
             <img src="/logo-sm.webp" width={40} height={40} decoding="async" alt="Blacktoner" className="h-10 w-10" />
           </Link>
 
           {/* Nav links (desktop) */}
-          <nav className="hidden md:flex items-center gap-7 flex-1">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-5 flex-1">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.to);
               return (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`relative text-[11px] font-bold uppercase tracking-[0.2em] transition-colors ${
+                  className={`relative text-[10.5px] font-bold uppercase tracking-[0.14em] whitespace-nowrap transition-colors ${
                     active ? "text-black" : "text-black/55 hover:text-black"
                   }`}
                 >
@@ -91,13 +93,13 @@ export function Header() {
 
           {/* Right actions */}
           <div className="ml-auto flex items-center gap-2 sm:gap-4 md:gap-5">
-            <form onSubmit={handleSearch} className="hidden sm:flex items-center">
+            <form onSubmit={handleSearch} className="hidden xl:flex items-center">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products..."
-                className="h-9 w-48 rounded-md border border-stone-200 bg-white px-3 text-sm text-black placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-black/40"
+                className="h-9 w-36 rounded-md border border-stone-200 bg-white px-3 text-sm text-black placeholder:text-black/35 focus:outline-none focus:ring-1 focus:ring-black/40"
               />
               <button type="submit" className="ml-2 flex h-9 w-9 items-center justify-center text-black hover:opacity-60 transition-opacity">
                 <Search className="h-5 w-5" strokeWidth={1.6} />
@@ -119,7 +121,7 @@ export function Header() {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="md:hidden glass border-t">
+          <div className="lg:hidden glass border-t">
             <form onSubmit={handleSearch} className="px-6 py-4 border-b border-stone-200">
               <div className="flex items-center gap-2">
                 <input

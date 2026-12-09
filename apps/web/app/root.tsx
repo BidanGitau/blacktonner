@@ -30,11 +30,11 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export const meta: Route.MetaFunction = () => [
-  { title: "Blacktoner — Toners, Photocopiers, Printers & Spare Parts in Kenya" },
+  { title: "Blacktoner — Computers, Toners, Photocopiers & Printers in Kenya" },
   {
     name: "description",
     content:
-      "Blacktoner Technologies — toners, photocopiers, printers and copier spare parts in Kenya. HP, Kyocera, Ricoh, Konica Minolta and Epson.",
+      "Blacktoner Technologies — laptops, desktops, monitors, toners, photocopiers, printers and copier spare parts in Kenya. HP, Kyocera, Ricoh, Konica Minolta and Epson.",
   },
 ];
 
