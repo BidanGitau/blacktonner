@@ -173,22 +173,13 @@ img.rounded-full { corner-shape: round; }
   corner-shape: squircle;
 }
 
-/* Hero dark half: lighter navy blended with a warm gold glow */
-.hero-dark {
-
+/* Hero background: light, with soft colour blobs for the glass panel to blur */
+.hero-light {
   background:
-    radial-gradient(60% 55% at 10% 6%, rgba(250, 200, 0, 0.32), transparent 62%),
-    radial-gradient(55% 60% at 90% 100%, rgba(129, 140, 248, 0.40), transparent 65%),
-    linear-gradient(135deg, #1b2547 0%, #2c4180 52%, #4b3a14 100%);
-}
-@media (max-width: 1023px) {
-  .hero-dark-m {
-
-    background:
-    radial-gradient(60% 55% at 10% 6%, rgba(250, 200, 0, 0.32), transparent 62%),
-    radial-gradient(55% 60% at 90% 100%, rgba(129, 140, 248, 0.40), transparent 65%),
-    linear-gradient(135deg, #1b2547 0%, #2c4180 52%, #4b3a14 100%);
-  }
+    radial-gradient(55% 70% at 8% 12%, rgba(250, 200, 0, 0.55), transparent 62%),
+    radial-gradient(45% 60% at 55% 0%, rgba(125, 211, 252, 0.50), transparent 65%),
+    radial-gradient(50% 65% at 95% 90%, rgba(251, 146, 182, 0.38), transparent 65%),
+    linear-gradient(135deg, #fffdf6 0%, #f4f8ff 100%);
 }
 
 /* Festive highlight (home hero) */
@@ -202,7 +193,7 @@ img.rounded-full { corner-shape: round; }
 }
 .festive-twinkle { animation: twinkle 2.6s ease-in-out infinite; }
 .festive-text {
-  background: linear-gradient(90deg, #FAC800, #fff3b0, #FAC800, #ff9f43, #FAC800);
+  background: linear-gradient(90deg, #b45309, #f59e0b, #b45309, #ea580c, #b45309);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;

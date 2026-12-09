@@ -19,51 +19,51 @@ export function HeroSection({
   onNext: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden bg-white lg:min-h-[60vh]">
-      {/* Dark half — desktop only. Diagonal seam is centred so the split is a true 50/50. */}
-      <div
-        className="hero-dark absolute inset-0 hidden lg:block"
-        style={{ clipPath: "polygon(0 0, 53% 0, 47% 100%, 0 100%)" }}
-      />
-
+    <section className="hero-light relative overflow-hidden lg:min-h-[60vh]">
       <FestiveSparkles />
 
       <div className="relative z-10 grid grid-cols-1 lg:h-full lg:grid-cols-2 lg:items-center">
-        {/* Text column */}
-        <div className="hero-dark-m flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-0 xl:px-16">
-          <div style={{ animation: "fade-up 0.5s ease forwards" }}>
+        {/* Frosted glass panel — the left half */}
+        <div className="px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 xl:px-14">
+          <div
+            className="glass rounded-[2rem] p-6 sm:p-9 lg:p-11"
+            style={{
+              animation: "fade-up 0.5s ease forwards",
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.85), 0 28px 60px -18px rgba(0,0,0,0.28), 0 8px 20px -8px rgba(0,0,0,0.12)",
+            }}
+          >
             <FestiveBanner />
             <div className="mb-3 flex items-center gap-2">
-              <span className="block h-px w-6 bg-white/25" />
-              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/55 sm:text-[10px] sm:tracking-[0.22em]">
+              <span className="block h-px w-6 bg-black/25" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-black/50 sm:text-[10px] sm:tracking-[0.22em]">
                 Kenya&apos;s #1 Tech Store
               </span>
             </div>
 
             <h1
-              className="font-black uppercase leading-[0.95] tracking-tight text-white"
+              className="font-black uppercase leading-[0.95] tracking-tight text-black"
               style={{ fontSize: "clamp(2rem, 13vw, 3.5rem)", fontFamily: "var(--font-display)" }}
             >
               Shop Smart.
               <br />
-              <span className="text-white/65">Shop Fast.</span>
+              <span className="text-black/30">Shop Fast.</span>
             </h1>
 
-            <p className="mt-4 max-w-md text-[10px] font-medium uppercase tracking-[0.14em] text-white/45 sm:text-[11px] sm:tracking-[0.2em]">
+            <p className="mt-4 max-w-md text-[10px] font-medium uppercase tracking-[0.14em] text-black/50 sm:text-[11px] sm:tracking-[0.2em]">
               Computers · Toners · Photocopiers · Printers
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
               <Link
                 to="/products"
-                className="inline-flex min-h-11 items-center gap-2 bg-white px-5 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black transition-all hover:bg-white/90 sm:px-6 sm:text-[11px] sm:tracking-[0.2em]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-black px-6 py-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-lg shadow-black/25 transition-all hover:bg-black/85 sm:text-[11px] sm:tracking-[0.2em]"
               >
                 Shop Now <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 key={CATEGORIES[catIndex].slug}
                 to={`/products?category=${CATEGORIES[catIndex].slug}`}
-                className="border-b border-white/20 pb-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/50 transition-colors hover:border-white hover:text-white sm:text-[11px] sm:tracking-[0.2em]"
+                className="border-b border-black/25 pb-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-black/60 transition-colors hover:border-black hover:text-black sm:text-[11px] sm:tracking-[0.2em]"
                 style={{ animation: "fade-up 0.4s ease forwards" }}
               >
                 Shop {CATEGORIES[catIndex].name}
@@ -72,8 +72,8 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Carousel column — stacked white block on mobile, embedded in wedge on lg+ */}
-        <div className="flex items-center justify-center bg-white px-4 py-10 sm:px-8 sm:py-12 lg:bg-transparent lg:px-8 lg:py-0 xl:px-12">
+        {/* Carousel column */}
+        <div className="flex items-center justify-center px-4 pb-10 pt-2 sm:px-8 sm:pb-12 lg:px-8 lg:py-0 xl:px-12">
           <div
             className="flex w-full max-w-lg items-center"
             style={{ animation: "fade-up 0.65s ease forwards", opacity: 0 }}
