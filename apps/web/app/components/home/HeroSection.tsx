@@ -19,18 +19,18 @@ export function HeroSection({
   onNext: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden bg-black lg:min-h-[60vh]">
-      {/* Diagonal white wedge — desktop only */}
+    <section className="relative overflow-hidden bg-white lg:min-h-[78vh]">
+      {/* Dark half — desktop only. Diagonal seam is centred so the split is a true 50/50. */}
       <div
-        className="absolute inset-y-0 right-0 hidden bg-white lg:block lg:w-[55%]"
-        style={{ clipPath: "polygon(8% 0, 100% 0, 100% 100%, 0% 100%)" }}
+        className="hero-dark absolute inset-0 hidden lg:block"
+        style={{ clipPath: "polygon(0 0, 53% 0, 47% 100%, 0 100%)" }}
       />
 
       <FestiveSparkles />
 
       <div className="relative z-10 grid grid-cols-1 lg:h-full lg:grid-cols-2 lg:items-center">
         {/* Text column */}
-        <div className="flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-0 xl:px-16">
+        <div className="hero-dark flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:bg-none lg:px-12 lg:py-0 xl:px-16">
           <div style={{ animation: "fade-up 0.5s ease forwards" }}>
             <FestiveBanner />
             <div className="mb-3 flex items-center gap-2">
@@ -88,26 +88,26 @@ export function HeroSection({
                     }`}
                   >
                     <div className="flex flex-col gap-5">
-                      <div className="relative mx-auto aspect-square w-full max-w-64 overflow-hidden rounded-2xl bg-linear-to-br from-white via-amber-50 to-sky-50 p-5 shadow-[0_20px_50px_-20px_rgba(250,200,0,0.45)] ring-1 ring-black/5 sm:max-w-72 sm:p-8 lg:max-w-80">
-                        <span
-                          aria-hidden
-                          className="absolute inset-x-10 bottom-5 h-5 rounded-full bg-black/10 blur-xl"
-                        />
+                      <div className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-80 lg:max-w-md">
+                        {/* soft pool of light + floor shadow instead of a boxed card */}
+                        <span aria-hidden className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(250,200,0,0.28),rgba(250,200,0,0)_68%)]" />
+                        <span aria-hidden className="absolute inset-x-12 bottom-6 h-4 rounded-full bg-black/10 blur-xl" />
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="relative z-10 h-full w-full object-contain"
-                          style={{ filter: "drop-shadow(0 14px 18px rgba(0,0,0,0.12)) brightness(1.04) contrast(1.02) saturate(1.08)" }}
+                          fetchPriority={index === 0 ? "high" : undefined}
+                          className="relative z-10 h-full w-full object-contain mix-blend-multiply"
+                          style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,0.10)) brightness(1.04) saturate(1.08)" }}
                         />
                         {(product.badge || product.originalPrice) && (
-                          <div className="absolute left-3 top-3 z-20 flex flex-col gap-1.5 sm:left-4 sm:top-4">
+                          <div className="absolute left-0 top-0 z-20 flex flex-col gap-1.5">
                             {product.badge && (
-                              <span className="bg-black px-2 py-1 text-[9px] font-black uppercase tracking-[0.2em] text-white">
+                              <span className="rounded-full bg-black px-3 py-1 text-[9px] font-black uppercase tracking-[0.2em] text-white">
                                 {product.badge}
                               </span>
                             )}
                             {product.originalPrice && (
-                              <span className="bg-red-500 px-2 py-1 text-[9px] font-black uppercase tracking-[0.2em] text-white">
+                              <span className="w-fit rounded-full bg-red-500 px-3 py-1 text-[9px] font-black uppercase tracking-[0.2em] text-white">
                                 -{Math.round((1 - product.price / product.originalPrice) * 100)}%
                               </span>
                             )}

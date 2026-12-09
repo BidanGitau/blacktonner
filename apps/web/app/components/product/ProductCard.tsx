@@ -47,13 +47,13 @@ export const ProductCard = memo(function ProductCard({ product, index = 0 }: Pro
       style={{ animationDelay: `${index * 60}ms`, animation: "fade-up 0.4s ease forwards", opacity: 0 }}
     >
       {/* Image tile */}
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-stone-100/80 ring-1 ring-black/5">
+      <div className="relative aspect-square overflow-hidden">
         <img
           src={product.images[0]}
           alt={product.name}
           loading={index < 4 ? "eager" : "lazy"}
           decoding="async"
-          className="absolute inset-0 w-full h-full object-contain p-6 transition-opacity duration-500 group-hover:opacity-0"
+          className="absolute inset-0 w-full h-full object-contain mix-blend-multiply p-6 transition-opacity duration-500 group-hover:opacity-0"
         />
         <img
           src={secondImage}
@@ -61,7 +61,7 @@ export const ProductCard = memo(function ProductCard({ product, index = 0 }: Pro
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 w-full h-full object-contain p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute inset-0 w-full h-full object-contain mix-blend-multiply p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         />
 
         {/* Badges */}

@@ -9,6 +9,9 @@ import { HomeTrustSection } from "~/components/home/HomeTrustSection";
 import { CATEGORIES } from "~/components/home/home-data";
 import { useProducts, type ProductList } from "~/lib/queries/products";
 import { serverFetch } from "~/lib/server-api";
+import { usePosts } from "~/lib/queries";
+import { HomeBlogSection } from "~/components/home/HomeBlogSection";
+import type { Post } from "~/types";
 import { organizationLd, pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
@@ -37,8 +40,13 @@ async function fetchList(params: Record<string, string | number | boolean>) {
 // Render products on the server so slow clients get real content in the first
 // HTML response instead of waiting for JS -> API -> render.
 export async function loader() {
-  const [hot, best, featured] = await Promise.all([fetchList(HOT), fetchList(BEST), fetchList(FEATURED)]);
-  return { hot, best, featured };
+  const [hot, best, featured, posts] = await Promise.all([
+    fetchList(HOT),
+    fetchList(BEST),
+    fetchList(FEATURED),
+    serverFetch<Post[]>("/posts", { searchParams: { limit: 3 } }).catch(() => undefined),
+  ]);
+  return { hot, best, featured, posts };
 }
 
 export function headers() {
@@ -57,6 +65,8 @@ export default function Home() {
   const hotDeals = hotDealsData?.data ?? [];
   const bestSellers = bestSellersData?.data ?? [];
   const featured = featuredData?.data ?? [];
+
+  const { data: latestPosts } = usePosts({ limit: 3 }, initial.posts);
 
   const heroSlides = [...hotDeals, ...bestSellers].slice(0, 6);
 
@@ -83,6 +93,7 @@ export default function Home() {
       />
       <HomeCategoriesSection />
       <HomeFeaturedSection featured={featured} />
+      <HomeBlogSection posts={latestPosts ?? []} />
       <HomeCatalogueCTA />
       <HomeTrustSection />
     </div>

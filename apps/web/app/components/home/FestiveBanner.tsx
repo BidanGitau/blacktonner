@@ -13,6 +13,7 @@ export const CELEBRATION = {
   endsAt: "2027-01-03T00:00:00+03:00",
   // Countdown targets in order; the first one still in the future is shown.
   milestones: [
+    { name: "Jamhuri Day", at: "2026-12-12T00:00:00+03:00" },
     { name: "Christmas", at: "2026-12-25T00:00:00+03:00" },
     { name: "New Year", at: "2027-01-01T00:00:00+03:00" },
   ],

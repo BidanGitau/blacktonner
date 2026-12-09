@@ -16,10 +16,11 @@ interface PostListParams {
   limit?: number;
 }
 
-export function usePosts(params: PostListParams = {}) {
+export function usePosts(params: PostListParams = {}, initialData?: Post[]) {
   return useQuery({
     queryKey: postKeys.list(params),
     queryFn: () => api.get<Post[]>("/posts", { params }).then((r) => r.data),
+    initialData,
   });
 }
 
