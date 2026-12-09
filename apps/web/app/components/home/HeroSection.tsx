@@ -96,7 +96,15 @@ export function HeroSection({
                           alt={product.name}
                           fetchPriority={index === 0 ? "high" : undefined}
                           className="relative z-10 h-full w-full object-contain mix-blend-multiply"
-                          style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,0.10)) brightness(1.06) saturate(1.08)" }}
+                          style={{
+                            filter: "drop-shadow(0 12px 14px rgba(0,0,0,0.10)) brightness(1.06) saturate(1.08)",
+                            WebkitMaskImage:
+                              "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent)",
+                            maskImage:
+                              "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent)",
+                            WebkitMaskComposite: "source-in",
+                            maskComposite: "intersect",
+                          }}
                         />
                         {(product.badge || product.originalPrice) && (
                           <div className="absolute left-0 top-0 z-20 flex flex-col gap-1.5">

@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Banknote,
+  Briefcase,
   Copy,
   Cpu,
   Laptop,
@@ -29,6 +30,7 @@ export const CATEGORIES: Array<{
   { name: "Photocopiers", slug: "photocopiers", icon: Copy, desc: "Kyocera, Ricoh & Konica Minolta", from: "from-blue-600", to: "to-blue-400", light: "bg-blue-50 text-blue-600" },
   { name: "Printers", slug: "printers", icon: Printer, desc: "Epson ink tank & office printers", from: "from-violet-600", to: "to-violet-400", light: "bg-violet-50 text-violet-600" },
   { name: "Spare Parts", slug: "spare-parts", icon: Wrench, desc: "Rollers, drums, fusers & more", from: "from-amber-500", to: "to-yellow-400", light: "bg-amber-50 text-amber-600" },
+  { name: "Office Equipment", slug: "office-equipment", icon: Briefcase, desc: "Cutters, binders & shredders", from: "from-rose-600", to: "to-rose-400", light: "bg-rose-50 text-rose-600" },
 ];
 
 export const TRUST: Array<{

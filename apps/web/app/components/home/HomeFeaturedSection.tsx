@@ -7,7 +7,7 @@ import type { Product } from "~/types";
 
 function HomeFeaturedSectionImpl({ featured }: { featured: Product[] }) {
   return (
-    <section className="border-y border-stone-200 bg-stone-50 px-4 py-12 sm:py-16">
+    <section className="border-y border-stone-200 bg-white px-4 py-12 sm:py-16">
       <div className="container mx-auto lg:px-2">
         <div className="mb-8 flex items-end justify-between sm:mb-10">
           <div>

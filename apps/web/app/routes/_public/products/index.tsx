@@ -98,7 +98,7 @@ export default function ProductsPage() {
       ?.label ?? "All Products";
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <ProductsPageHeader
         title={activeLabel}
         countLabel={isLoading ? "Loading…" : `${total} products found`}
