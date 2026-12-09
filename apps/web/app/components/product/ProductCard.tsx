@@ -47,7 +47,7 @@ export const ProductCard = memo(function ProductCard({ product, index = 0 }: Pro
       style={{ animationDelay: `${index * 60}ms`, animation: "fade-up 0.4s ease forwards", opacity: 0 }}
     >
       {/* Image tile */}
-      <div className="relative aspect-square overflow-hidden bg-stone-100">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-stone-100/80 ring-1 ring-black/5">
         <img
           src={product.images[0]}
           alt={product.name}

@@ -163,7 +163,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-stone-50">
       {/* Fixed sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-stone-200 bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r glass lg:flex">
         <div className="flex h-16 items-center gap-3 border-b border-stone-200 px-6">
           <img src="/logo-sm.webp" width={32} height={32} alt="Blacktoner" className="h-8 w-8" />
           <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-black">
@@ -229,7 +229,7 @@ export default function AdminLayout() {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-stone-200 bg-white px-4 lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b glass px-4 lg:hidden">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -251,7 +251,7 @@ export default function AdminLayout() {
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-14 z-30 max-h-[calc(100dvh-7rem)] overflow-y-auto border-b border-stone-200 bg-white shadow-lg lg:hidden">
+        <div className="fixed inset-x-0 top-14 z-30 max-h-[calc(100dvh-7rem)] overflow-y-auto border-b glass lg:hidden">
           <nav className="p-3">
             {visibleNav.map((entry) => {
               if (isGroup(entry)) {
@@ -294,7 +294,7 @@ export default function AdminLayout() {
       )}
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex overflow-x-auto border-t border-stone-200 bg-white lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex overflow-x-auto border-t glass lg:hidden">
         {mobileItems.map((entry) => (
           <NavLink
             key={entry.to}

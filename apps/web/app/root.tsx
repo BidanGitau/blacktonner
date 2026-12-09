@@ -69,8 +69,10 @@ export default function App() {
         theme="light"
         toastOptions={{
           style: {
-            border: "1px solid var(--color-stone-200, #e7e5e4)",
-            borderRadius: "0.375rem",
+            border: "1px solid rgba(255,255,255,0.6)",
+            borderRadius: "1rem",
+            background: "rgba(255,255,255,0.7)",
+            backdropFilter: "blur(16px) saturate(180%)",
             fontSize: "13px",
           },
           className: "font-sans",

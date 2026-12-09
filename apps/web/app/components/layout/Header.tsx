@@ -50,7 +50,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-200 ${
+        className={`fixed top-0 inset-x-0 z-50 glass transition-shadow duration-200 ${
           scrolled ? "border-b border-stone-200" : "border-b border-transparent"
         }`}
       >
@@ -119,7 +119,7 @@ export function Header() {
 
         {/* Mobile drawer */}
         {mobileOpen && (
-          <div className="md:hidden bg-white border-t border-stone-200">
+          <div className="md:hidden glass border-t">
             <form onSubmit={handleSearch} className="px-6 py-4 border-b border-stone-200">
               <div className="flex items-center gap-2">
                 <input
