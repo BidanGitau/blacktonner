@@ -2,8 +2,8 @@ export const BRAND = {
   name: "Blacktoner Technologies",
   domain: "blacktonertechnologies.co.ke",
   email: "sales@blacktonertechnologies.co.ke",
-  phone: "+254 111 040 400",
-  whatsappNumber: "254792792750",
+  phone: "+254 703 947 052",
+  whatsappNumber: "254703947052",
   address: "Nairobi, Kenya",
 } as const;
 

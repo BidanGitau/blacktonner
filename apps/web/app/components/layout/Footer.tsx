@@ -42,8 +42,8 @@ const COLUMNS = [
   {
     title: "Contact",
     links: [
-      { label: "0111 040 400",     to: "tel:+254111040400" },
-      { label: "WhatsApp · 0792 792 750", to: "https://wa.me/254792792750" },
+      { label: "0703 947 052",     to: "tel:+254703947052" },
+      { label: "WhatsApp · 0703 947 052", to: "https://wa.me/254703947052" },
       { label: "sales@blacktonertechnologies.co.ke", to: "mailto:sales@blacktonertechnologies.co.ke" },
     ],
   },
