@@ -182,7 +182,7 @@ server {
         add_header Cache-Control "public, max-age=2592000";
     }
 
-    location /api/ {
+    location ^~ /api/ {
         proxy_pass http://127.0.0.1:3001/api/;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
