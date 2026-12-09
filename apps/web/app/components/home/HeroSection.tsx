@@ -19,7 +19,7 @@ export function HeroSection({
   onNext: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden bg-white lg:min-h-[78vh]">
+    <section className="relative overflow-hidden bg-white lg:min-h-[min(78vh,680px)]">
       {/* Dark half — desktop only. Diagonal seam is centred so the split is a true 50/50. */}
       <div
         className="hero-dark absolute inset-0 hidden lg:block"
@@ -30,7 +30,7 @@ export function HeroSection({
 
       <div className="relative z-10 grid grid-cols-1 lg:h-full lg:grid-cols-2 lg:items-center">
         {/* Text column */}
-        <div className="hero-dark flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:bg-none lg:px-12 lg:py-0 xl:px-16">
+        <div className="hero-dark-m flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-0 xl:px-16">
           <div style={{ animation: "fade-up 0.5s ease forwards" }}>
             <FestiveBanner />
             <div className="mb-3 flex items-center gap-2">
@@ -89,15 +89,14 @@ export function HeroSection({
                   >
                     <div className="flex flex-col gap-5">
                       <div className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-80 lg:max-w-md">
-                        {/* soft pool of light + floor shadow instead of a boxed card */}
-                        <span aria-hidden className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(250,200,0,0.28),rgba(250,200,0,0)_68%)]" />
+                        {/* floor shadow only — the photo sits straight on the white half, no box */}
                         <span aria-hidden className="absolute inset-x-12 bottom-6 h-4 rounded-full bg-black/10 blur-xl" />
                         <img
                           src={product.images[0]}
                           alt={product.name}
                           fetchPriority={index === 0 ? "high" : undefined}
                           className="relative z-10 h-full w-full object-contain mix-blend-multiply"
-                          style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,0.10)) brightness(1.04) saturate(1.08)" }}
+                          style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,0.10)) brightness(1.06) saturate(1.08)" }}
                         />
                         {(product.badge || product.originalPrice) && (
                           <div className="absolute left-0 top-0 z-20 flex flex-col gap-1.5">

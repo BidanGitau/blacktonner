@@ -175,10 +175,20 @@ img.rounded-full { corner-shape: round; }
 
 /* Hero dark half: black blended into deep navy with a warm gold glow */
 .hero-dark {
+
   background:
     radial-gradient(60% 55% at 12% 8%, rgba(250, 200, 0, 0.20), transparent 62%),
     radial-gradient(55% 60% at 88% 100%, rgba(79, 70, 229, 0.30), transparent 65%),
     linear-gradient(135deg, #060608 0%, #0d1428 52%, #1d1607 100%);
+}
+@media (max-width: 1023px) {
+  .hero-dark-m {
+
+    background:
+      radial-gradient(60% 55% at 12% 8%, rgba(250, 200, 0, 0.20), transparent 62%),
+      radial-gradient(55% 60% at 88% 100%, rgba(79, 70, 229, 0.30), transparent 65%),
+      linear-gradient(135deg, #060608 0%, #0d1428 52%, #1d1607 100%);
+  }
 }
 
 /* Festive highlight (home hero) */
