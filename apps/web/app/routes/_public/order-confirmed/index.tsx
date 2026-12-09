@@ -1,6 +1,9 @@
 import { Link, useParams } from "react-router";
 import { ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { useOrder } from "~/lib/queries";
+import { noindexMeta } from "~/lib/seo";
+
+export const meta = noindexMeta("Order confirmed — Blacktoner");
 
 export default function OrderConfirmedPage() {
   const { id = "" } = useParams();

@@ -8,6 +8,9 @@ import {
 import { cn } from "~/lib/utils";
 import { useAuthStore, type StaffRole } from "~/store/auth";
 import { canAccessPath, ROLE_LANDING } from "~/lib/role-access";
+import { noindexMeta } from "~/lib/seo";
+
+export const meta = noindexMeta("Admin — Blacktoner");
 
 interface NavItem {
   to: string;

@@ -23,11 +23,12 @@ export function usePosts(params: PostListParams = {}) {
   });
 }
 
-export function usePost(slug: string) {
+export function usePost(slug: string, initialData?: Post | null) {
   return useQuery({
     queryKey: postKeys.detail(slug),
     queryFn: () => api.get<Post>(`/posts/${slug}`).then((r) => r.data),
     enabled: !!slug,
+    initialData: initialData ?? undefined,
   });
 }
 

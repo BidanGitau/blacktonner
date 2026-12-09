@@ -9,7 +9,7 @@ import { HomeTrustSection } from "~/components/home/HomeTrustSection";
 import { CATEGORIES } from "~/components/home/home-data";
 import { useProducts, type ProductList } from "~/lib/queries/products";
 import { serverFetch } from "~/lib/server-api";
-import { pageMeta } from "~/lib/seo";
+import { organizationLd, pageMeta } from "~/lib/seo";
 
 export const meta: MetaFunction = () =>
   pageMeta({
@@ -17,6 +17,7 @@ export const meta: MetaFunction = () =>
     description:
       "Your one-stop tech shop — laptops, printers, toners, and accessories at the best prices in Kenya. Genuine stock, same-day Nairobi delivery, pay on delivery.",
     path: "/",
+    extra: organizationLd(),
   });
 
 const HOT = { badge: "Hot Deal", limit: 3 };

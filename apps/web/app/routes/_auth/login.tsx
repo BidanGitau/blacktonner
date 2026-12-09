@@ -4,6 +4,9 @@ import { Loader2 } from "lucide-react";
 import { useLogin } from "~/lib/queries";
 import { useAuthStore, type StaffRole } from "~/store/auth";
 import { ROLE_LANDING } from "~/lib/role-access";
+import { noindexMeta } from "~/lib/seo";
+
+export const meta = noindexMeta("Sign in — Blacktoner");
 
 export default function LoginPage() {
   const navigate = useNavigate();

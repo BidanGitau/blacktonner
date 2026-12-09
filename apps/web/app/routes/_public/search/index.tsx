@@ -1,3 +1,7 @@
+import { noindexMeta } from "~/lib/seo";
+
+export const meta = noindexMeta("Search — Blacktoner");
+
 export default function SearchPage() {
   return (
     <div className="container mx-auto px-4 py-12">

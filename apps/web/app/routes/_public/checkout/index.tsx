@@ -6,10 +6,10 @@ import { ArrowLeft, ArrowRight, Loader2, ShoppingBag } from "lucide-react";
 import { normaliseKePhone } from "~/lib/brand";
 import { useCreateOrder } from "~/lib/queries";
 import { DELIVERY_ZONE_OPTIONS, useCartStore } from "~/store/cart";
+import { noindexMeta } from "~/lib/seo";
 
-export const meta: MetaFunction = () => [
-  { title: "Checkout — Blacktoner" },
-];
+export const meta = noindexMeta("Checkout — Blacktoner");
+
 
 interface Errors {
   name?: string;

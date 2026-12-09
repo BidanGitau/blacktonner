@@ -3,10 +3,10 @@ import type { MetaFunction } from "react-router";
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 
 import { DELIVERY_ZONE_OPTIONS, useCartStore } from "~/store/cart";
+import { noindexMeta } from "~/lib/seo";
 
-export const meta: MetaFunction = () => [
-  { title: "Cart — Blacktoner" },
-];
+export const meta = noindexMeta("Cart — Blacktoner");
+
 
 export default function CartPage() {
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
-import { useLoaderData, useParams } from "react-router";
+import { data, useLoaderData, useParams } from "react-router";
 import { ProductBreadcrumb } from "~/components/product-detail/ProductBreadcrumb";
 import { ProductDetailLoading } from "~/components/product-detail/ProductDetailLoading";
 import { ProductDetailNotFound } from "~/components/product-detail/ProductDetailNotFound";
@@ -10,7 +10,7 @@ import { ProductStickyBar } from "~/components/product-detail/ProductStickyBar";
 import { useProduct, useProducts } from "~/lib/queries";
 import { DELIVERY_FEES, useCartStore } from "~/store/cart";
 import { useWishlistStore } from "~/store/wishlist";
-import { pageMeta } from "~/lib/seo";
+import { pageMeta, productLd, breadcrumbLd } from "~/lib/seo";
 import { serverFetch } from "~/lib/server-api";
 import type { Product } from "~/types";
 import type { Route } from "./+types/detail";
@@ -21,8 +21,10 @@ export async function loader({ params }: Route.LoaderArgs) {
   try {
     const product = await serverFetch<Product>(`/products/${slug}`);
     return { product };
-  } catch {
-    return { product: null };
+  } catch (err) {
+    // Real 404 status for missing products (avoids soft-404s in search results).
+    const status = err instanceof Response ? err.status : 500;
+    return data({ product: null }, { status: status === 404 ? 404 : 200 });
   }
 }
 
@@ -33,6 +35,7 @@ export const meta: Route.MetaFunction = ({ data, params }) => {
       title: "Product Not Found — Blacktoner",
       description: "We couldn't find that product. Browse our latest laptops, printers and cartridges.",
       path: `/products/${params.slug ?? ""}`,
+      noindex: true,
     });
   }
   const title =
@@ -46,7 +49,20 @@ export const meta: Route.MetaFunction = ({ data, params }) => {
     description,
     path: `/products/${product.slug}`,
     image: product.images?.[0],
+    imageAlt: product.name,
     type: "product",
+    extra: [
+      { property: "product:price:amount", content: String(product.price) },
+      { property: "product:price:currency", content: "KES" },
+      { property: "product:availability", content: product.stock > 0 ? "in stock" : "out of stock" },
+      { property: "product:brand", content: product.brand },
+      productLd(product),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: product.category.name, path: `/${product.category.slug}` },
+        { name: product.name, path: `/products/${product.slug}` },
+      ]),
+    ],
   });
 };
 

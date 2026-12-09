@@ -1,18 +1,59 @@
-import { Link, useParams } from "react-router";
-import type { MetaFunction } from "react-router";
+import { data, Link, useLoaderData, useParams } from "react-router";
 import { ArrowLeft, Clock, FileText } from "lucide-react";
 
 import { usePost } from "~/lib/queries";
+import { articleLd, breadcrumbLd, pageMeta } from "~/lib/seo";
+import { serverFetch } from "~/lib/server-api";
+import type { Post } from "~/types";
+import type { Route } from "./+types/detail";
 import { isDirectVideo, videoEmbedUrl } from "~/lib/video";
 import { POST_CATEGORY_LABELS } from "~/types";
 
-export const meta: MetaFunction = () => [
-  { title: "Article — Blacktoner" },
-];
+export async function loader({ params }: Route.LoaderArgs) {
+  try {
+    return { post: await serverFetch<Post>(`/posts/${params.slug}`) };
+  } catch (err) {
+    const status = err instanceof Response ? err.status : 500;
+    return data({ post: null }, { status: status === 404 ? 404 : 200 });
+  }
+}
+
+export const meta: Route.MetaFunction = ({ data, params }) => {
+  const post = data?.post;
+  if (!post) {
+    return pageMeta({
+      title: "Article not found — Blacktoner",
+      description: "We couldn't find that article. Browse our latest buying guides and how-tos.",
+      path: `/blog/${params.slug ?? ""}`,
+      noindex: true,
+    });
+  }
+  return pageMeta({
+    title: `${post.title} | Blacktoner Kenya`,
+    description: post.excerpt,
+    path: `/blog/${post.slug}`,
+    image: post.coverImage ?? undefined,
+    imageAlt: post.title,
+    type: "article",
+    extra: [
+      { property: "article:published_time", content: post.publishedAt ?? post.createdAt },
+      { property: "article:modified_time", content: post.updatedAt },
+      { property: "article:author", content: post.author },
+      ...post.tags.map((t) => ({ property: "article:tag", content: t })),
+      articleLd(post),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]),
+    ],
+  });
+};
 
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { data: post, isLoading, isError } = usePost(slug ?? "");
+  const loaderData = useLoaderData<typeof loader>();
+  const { data: post, isLoading, isError } = usePost(slug ?? "", loaderData?.post);
 
   if (isLoading) {
     return (

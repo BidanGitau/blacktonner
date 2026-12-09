@@ -1,3 +1,7 @@
+import { noindexMeta } from "~/lib/seo";
+
+export const meta = noindexMeta("Create account — Blacktoner");
+
 export default function RegisterPage() {
   return (
     <div className="container mx-auto px-4 py-12">

@@ -1,3 +1,7 @@
+import { noindexMeta } from "~/lib/seo";
+
+export const meta = noindexMeta("Confirm your order — Blacktoner");
+
 export default function CheckoutOtpPage() {
   return (
     <div className="container mx-auto px-4 py-12">

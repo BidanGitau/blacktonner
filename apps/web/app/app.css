@@ -173,6 +173,22 @@ img.rounded-full { corner-shape: round; }
   corner-shape: squircle;
 }
 
+/* Touch targets: on touch screens, grow the tappable area of small text
+   links (footer, announcement bar) to ~44px without changing the layout. */
+@media (pointer: coarse) {
+  footer a,
+  .tap {
+    position: relative;
+  }
+  footer a::after,
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
+  footer ul { row-gap: 0.25rem; }
+}
+
 /* Frosted glass for chrome (nav bars, sheets, menus, dialogs). */
 .glass {
   background: rgba(255, 255, 255, 0.62) !important;
